@@ -623,7 +623,7 @@ function acabamentoTam(p, w, h) {
 // quadro = [x, y, largura, altura] do interior da moldura, em 16:9; o site lê o mesmo número em src/js/cenas.js
 export const QUADROS = {
   galeria: { deitada: [700, 200, 760, 427.5], empe: [150, 620, 780, 438.75] },
-  fecho: { deitada: [560, 150, 960, 540], empe: [140, 600, 800, 450] },
+  fecho: { deitada: [700, 200, 760, 427.5], empe: [140, 600, 800, 450] },
 };
 
 const cenas = [

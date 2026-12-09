@@ -183,6 +183,20 @@
   min-height: 3rem;
 }
 
+/* tela de computador baixa (notebook, zoom do Windows): logo um pouco menor, para não encostar na moldura */
+@media (min-width: 1081px) and (max-height: 720px) {
+  .nav__marca {
+    gap: 0.2rem;
+  }
+  .nav__marca img:first-child {
+    width: 32px;
+    height: 32px;
+  }
+  .nav__assinatura {
+    width: 80px;
+  }
+}
+
 @media (max-width: 1080px) {
   .nav {
     grid-template-columns: 1fr auto;

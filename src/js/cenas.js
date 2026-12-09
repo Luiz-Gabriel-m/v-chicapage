@@ -1,12 +1,14 @@
 // Os capítulos do filme: do quadro na galeria ao café na mesa, e de volta à galeria.
 // Coordenadas em pixels da pintura (1920 × 1080 deitada; 1080 × 1920 nas galerias em pé).
 // A câmera é um retângulo da pintura que deve cobrir a tela: "de" no início do capítulo, "para" no fim.
-// null = a pintura inteira.
+// null = a pintura inteira. topo: 'de' ou 'para' = nesse lado (a galeria inteira), numa tela mais
+// larga que 16:9 o corte encosta no alto da parede em vez do meio, para a moldura não subir para
+// baixo da nav (o público, embaixo, é o que sobra cortado).
 
 // interior da moldura de cada galeria (o mesmo número de scripts/cenas.mjs)
 export const QUADROS = {
   galeria: { deitada: [700, 200, 760, 427.5], empe: [150, 620, 780, 438.75] },
-  fecho: { deitada: [560, 150, 960, 540], empe: [140, 600, 800, 450] },
+  fecho: { deitada: [700, 200, 760, 427.5], empe: [140, 600, 800, 450] },
 };
 
 export const CAPITULOS = [
@@ -15,6 +17,7 @@ export const CAPITULOS = [
     id: 'inicio', sala: 0, telas: 1.4,
     img: '00-galeria', retrato: '00-galeria-retrato',
     cam: { de: null, para: 'galeria' },
+    topo: 'de',
     fade: 0.04,
   },
   {
@@ -59,6 +62,7 @@ export const CAPITULOS = [
     id: 'visite', sala: 6, telas: 2.1, segura: 0.55,
     img: '08-fecho', retrato: '08-fecho-retrato',
     cam: { de: 'fecho', para: null },
+    topo: 'para',
   },
 ];
 

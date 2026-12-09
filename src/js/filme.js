@@ -192,9 +192,14 @@ export function criaFilme({ secao, reduzido }) {
     const ax = a[0] + a[2] / 2, ay = a[1] + a[3] / 2;
     const bx = b[0] + b[2] / 2, by = b[1] + b[3] / 2;
     let cx = ax + (bx - ax) * k;
-    const cy = ay + (by - ay) * k;
+    let cy = ay + (by - ay) * k;
     const escala = Math.max(cssW / w, cssH / h);
     const vw = cssW / escala, vh = cssH / escala;
+    // galeria inteira numa tela larga: puxa o corte para o alto da parede, sumindo na emenda
+    if (c.topo && vh < h) {
+      const peso = c.topo === 'de' ? 1 - k : k;
+      cy += (vh / 2 - cy) * peso;
+    }
     // celular em pé com pintura deitada: o recorte em 9:16 segue o foco da cena
     if (emPe && !usaRetrato && c.fx != null) cx = c.fx + (cx - LARG / 2) * 0.5;
     const sx = clamp(cx - vw / 2, 0, Math.max(0, iw - vw));
@@ -353,7 +358,9 @@ export function criaFilme({ secao, reduzido }) {
       a.style.top = `${Math.round(inicioCap[cap] + u * (inicioCap[cap + 1] - inicioCap[cap]))}px`;
     }
 
-    // legendas em cima da moldura
+    // legendas em cima da moldura (medida do logo só aqui, no resize)
+    const marcaEl = document.querySelector('.nav__marca');
+    const marca = marcaEl && !pe ? marcaEl.getBoundingClientRect() : null;
     for (const l of legendas) {
       const cap = Number(l.dataset.legenda);
       const q = QUADROS[cap === 0 ? 'galeria' : 'fecho'][emPe ? 'empe' : 'deitada'];
@@ -362,8 +369,12 @@ export function criaFilme({ secao, reduzido }) {
       const margem = Math.min(24, cssW * 0.04);
       const x = clamp(((q[0] - borda * 0.3 - e.sx) / e.vw) * cssW, margem, cssW - margem - 200);
       const y = ((q[1] - borda - e.sy) / e.vh) * cssH;
+      // se a legenda em cima da moldura bater no logo da nav, vai para baixo da moldura
+      const lw = l.offsetWidth, lh = l.offsetHeight + 12;
+      const bate = marca && y - lh < marca.bottom + 10 && x < marca.right + 10 && x + lw > marca.left - 10;
+      const yBaixo = ((q[1] + q[3] + borda - e.sy) / e.vh) * cssH + lh;
       l.style.setProperty('--lx', `${x.toFixed(1)}px`);
-      l.style.setProperty('--ly', `${y.toFixed(1)}px`);
+      l.style.setProperty('--ly', `${(bate ? yBaixo : y).toFixed(1)}px`);
     }
 
     // título gigante: de borda a borda
