@@ -7,6 +7,7 @@ import { criaMenu } from './menu.js';
 import { criaCardapio } from './cardapio.js';
 import { criaLoader } from './loader.js';
 import { criaFicha } from './ficha.js';
+import { criaSacola } from './sacola.js';
 
 const html = document.documentElement;
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,7 +55,8 @@ const segue = () => {
 
 const menu = criaMenu({ para, segue });
 criaVitrine({ para, segue, antesDeAbrir: () => menu.fecha() });
-criaFicha({ para, segue, antesDeAbrir: () => menu.fecha() });
+const sacola = criaSacola({ para, segue, antesDeAbrir: () => menu.fecha() });
+criaFicha({ para, segue, antesDeAbrir: () => menu.fecha(), aoAdicionar: (item, qtd) => sacola?.poe(item, qtd) });
 
 // ---- índice: a sala atual fica branca ----
 const linksSala = [...document.querySelectorAll('[data-sala]')];

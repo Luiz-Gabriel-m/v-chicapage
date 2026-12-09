@@ -1,17 +1,30 @@
 // A ficha do produto: clicar num item do cardápio abre a foto grande no círculo, o texto inteiro,
-// o preço e os pedidos (delivery e WhatsApp com o nome do produto). ← → (ou as setas do teclado)
-// andam pela categoria. Enquanto a foto chega, o fruto do cacau enche (o .carregando).
+// o preço, a opção (quando há, como Urso M / G), a quantidade e "Adicionar à sacola".
+// ← → (ou as setas do teclado) andam pela categoria. Enquanto a foto chega, o fruto do cacau enche.
 import { criaDialogo } from './core/dialogo.js';
+import { real } from './loja.js';
 
-export function criaFicha({ para, segue, antesDeAbrir }) {
+export function criaFicha({ para, segue, antesDeAbrir, aoAdicionar }) {
   const el = document.getElementById('ficha');
   if (!el) return null;
   const campo = (k) => el.querySelector(`[data-ficha="${k}"]`);
   const foto = el.querySelector('.ficha__foto');
   const img = foto.querySelector('img');
   const anel = el.querySelector('.ficha__anel');
-  const fone = el.dataset.whats;
+  const opcoesEl = campo('opcoes');
+  const qtdEl = campo('qtd');
+  const botaoPoe = el.querySelector('[data-ficha-poe]');
   let grupoItens = [], indice = 0, pedido = 0, voltas = 0;
+  let produto = null, opcoes = [], escolhida = 0, qtd = 1, tempoPoe = 0;
+
+  function marcaOpcao(k) {
+    escolhida = k;
+    [...opcoesEl.children].forEach((b, i) => b.setAttribute('aria-checked', String(i === k)));
+  }
+  function poeQtd(n) {
+    qtd = Math.min(99, Math.max(1, n));
+    qtdEl.textContent = String(qtd);
+  }
 
   const dialogo = criaDialogo(el, { para, segue, antesDeAbrir });
 
@@ -25,7 +38,28 @@ export function criaFicha({ para, segue, antesDeAbrir }) {
     campo('preco').textContent = li.dataset.preco || '';
     campo('desc').textContent = li.querySelector('.item__desc:not(.item__desc--precos)')?.textContent || '';
     campo('etiqueta').textContent = li.querySelector('.item__etiqueta')?.textContent || '';
-    campo('whats').href = `https://wa.me/${fone}?text=${encodeURIComponent(`Olá! Quero pedir: ${nome}`)}`;
+    // sacola: opções (botões de escolha), quantidade de volta a 1
+    produto = { nome, valor: Number(li.dataset.valor) || 0, apartir: li.hasAttribute('data-apartir') };
+    try {
+      opcoes = li.dataset.opcoes ? JSON.parse(li.dataset.opcoes) : [];
+    } catch {
+      opcoes = [];
+    }
+    opcoesEl.replaceChildren(
+      ...opcoes.map(([n, v], i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'radio');
+        b.dataset.fichaOpcao = i;
+        b.textContent = `${n} · ${real(v)}`;
+        return b;
+      }),
+    );
+    opcoesEl.hidden = !opcoes.length;
+    if (opcoes.length) marcaOpcao(0);
+    poeQtd(1);
+    clearTimeout(tempoPoe);
+    botaoPoe.textContent = 'Adicionar à sacola';
     campo('conta').textContent = `${indice + 1} / ${grupoItens.length}`;
     voltas += 1;
     if (anel) anel.style.transform = `rotate(${voltas * 30}deg)`;
@@ -68,9 +102,22 @@ export function criaFicha({ para, segue, antesDeAbrir }) {
     }
     const seta = e.target.closest('[data-ficha-passo]');
     if (seta) passo(Number(seta.dataset.fichaPasso));
+    const opcao = e.target.closest('[data-ficha-opcao]');
+    if (opcao) marcaOpcao(Number(opcao.dataset.fichaOpcao));
+    const conta = e.target.closest('[data-ficha-qtd]');
+    if (conta) poeQtd(qtd + Number(conta.dataset.fichaQtd));
+    if (e.target.closest('[data-ficha-poe]') && produto) {
+      const o = opcoes[escolhida];
+      aoAdicionar?.({ nome: produto.nome, opcao: o ? o[0] : '', valor: o ? o[1] : produto.valor, apartir: produto.apartir }, qtd);
+      botaoPoe.textContent = qtd > 1 ? `${qtd} na sacola ✓` : 'Na sacola ✓';
+      clearTimeout(tempoPoe);
+      tempoPoe = setTimeout(() => (botaoPoe.textContent = 'Adicionar à sacola'), 1800);
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (!dialogo.aberto) return;
+    // setas andam na categoria, menos dentro dos botões de opção
+    if (e.target instanceof Element && e.target.closest('[data-ficha-opcao]')) return;
     if (e.key === 'ArrowRight') passo(1);
     else if (e.key === 'ArrowLeft') passo(-1);
   });

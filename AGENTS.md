@@ -49,6 +49,8 @@ src/js/core/rolagem.js        Lenis + freio (folga máx. 0,3 tela ≈ 1,8 tela/s
 src/js/core/barra.js          barra de rolagem própria arrastável
 src/js/cardapio.js            cardápio: fechado até "Ver cardápio", categorias em sanfona (<details>), cúpula, nav em tinta, foto em foco, horário ao vivo
 src/js/ficha.js               ficha do produto: clicar num item abre foto grande, texto inteiro, preço e pedidos (← → anda na categoria)
+src/js/sacola.js              sacola: guarda no localStorage, resumo do pedido vai para o WhatsApp da loja (pagamento/entrega combinados na conversa)
+src/js/loja.js                número do WhatsApp dos pedidos (WHATSAPP) e formato de preço: troque o número só aqui
 src/js/loader.js              pré-carregamento com o logo que se enche (espera a 1ª pintura e as fontes, máx. 7 s)
 src/js/core/dialogo.js        diálogo comum (vitrine e ficha): trava rolagem, fundo inerte, foco preso, Esc
 src/css/sections/ficha.css    ficha + .carregando (o fruto do cacau que enche: o aviso de carregando dentro do site)
@@ -66,5 +68,5 @@ src/js/vitrine.js, menu.js    diálogo com foco preso / menu do celular
 
 ## O que ainda é provisório
 - As 9 pinturas do filme e as 4 imagens dos produtos (pintadas por código). Trocar pelos clipes/fotos reais.
-- Endereço, horário e WhatsApp vêm do Goomer (09/12/2026). Domínio ainda não informado.
+- Endereço, horário e WhatsApp vêm do Goomer (09/12/2026). O WhatsApp da sacola é o telefone de pedidos do Goomer: confirme com a loja (troca em `src/js/loja.js`). Domínio ainda não informado.
 - Preços (vitrine e cardápio) conferidos no Goomer em 09/12/2026; rode `npm run cardapio` antes de publicar.

@@ -1,21 +1,27 @@
 // Diálogo por cima da página: trava a rolagem, deixa o fundo inerte, prende o foco no Tab,
 // fecha no Esc ou em qualquer [data-fecha] e devolve o foco a quem abriu.
 // Usado pela vitrine e pelo produto do cardápio.
+// um diálogo por vez: abrir outro (a sacola por cima da ficha, por exemplo) fecha o atual
+let atual = null;
+
 export function criaDialogo(el, { para, segue, antesDeAbrir, aoFechar, tempoSaida = 480 }) {
   const fundoInerte = [...document.querySelectorAll('body > header, body > main, body > footer, .vl-tech-credit-bar, .menu')];
   let quemAbriu = null;
   let aberto = false;
   let tempo = 0;
 
-  const focaveis = () => [...el.querySelectorAll('a[href], button:not([disabled])')].filter((f) => f.offsetParent !== null);
+  const focaveis = () => [...el.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea, select')].filter((f) => f.offsetParent !== null);
 
   function abre(origem) {
     if (aberto) return;
+    if (atual && atual !== api) atual.fecha(true);
+    atual = api;
     antesDeAbrir?.();
     aberto = true;
     quemAbriu = origem || document.activeElement;
     clearTimeout(tempo);
     el.hidden = false;
+    document.documentElement.classList.add('dialogo-aberto');
     fundoInerte.forEach((f) => (f.inert = true));
     para();
     requestAnimationFrame(() => {
@@ -24,9 +30,13 @@ export function criaDialogo(el, { para, segue, antesDeAbrir, aoFechar, tempoSaid
     });
   }
 
-  function fecha() {
+  function fecha(semFoco = false) {
     if (!aberto) return;
     aberto = false;
+    if (atual === api) {
+      atual = null;
+      document.documentElement.classList.remove('dialogo-aberto');
+    }
     el.classList.remove('is-aberta');
     fundoInerte.forEach((f) => (f.inert = false));
     segue();
@@ -34,7 +44,7 @@ export function criaDialogo(el, { para, segue, antesDeAbrir, aoFechar, tempoSaid
       el.hidden = true;
       aoFechar?.();
     }, tempoSaida);
-    if (quemAbriu instanceof HTMLElement) quemAbriu.focus({ preventScroll: true });
+    if (!semFoco && quemAbriu instanceof HTMLElement) quemAbriu.focus({ preventScroll: true });
   }
 
   el.addEventListener('click', (e) => {
@@ -63,11 +73,12 @@ export function criaDialogo(el, { para, segue, antesDeAbrir, aoFechar, tempoSaid
     }
   });
 
-  return {
+  const api = {
     abre,
     fecha,
     get aberto() {
       return aberto;
     },
   };
+  return api;
 }

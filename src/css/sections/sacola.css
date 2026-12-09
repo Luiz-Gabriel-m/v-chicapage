@@ -1,0 +1,408 @@
+/* A sacola: botão flutuante com a contagem e um painel de papel creme à direita (no celular, uma folha
+   que sobe). O pedido sai como resumo para o WhatsApp da loja. */
+.sacola-flutua {
+  position: fixed;
+  right: var(--margem);
+  bottom: calc(1.2rem + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding: 0 1.3rem 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #1d120b;
+  color: #f3ebe0;
+  font: inherit;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(243 235 224 / 0.12);
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.12, 0.75, 0.22, 1);
+}
+.sacola-flutua[hidden] {
+  display: none;
+}
+.sacola-flutua__conta {
+  color: rgb(243 235 224 / 0.6);
+}
+.sacola-flutua__total {
+  padding-left: 0.6rem;
+  border-left: 1px solid rgb(243 235 224 / 0.2);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.sacola-flutua.is-pulo {
+  animation: sacola-pulo 0.5s cubic-bezier(0.12, 0.75, 0.22, 1);
+}
+@keyframes sacola-pulo {
+  40% {
+    transform: scale(1.08);
+  }
+}
+/* some no pré-carregamento, com o menu do celular aberto e com a própria sacola aberta */
+html.is-carregando .sacola-flutua,
+html.menu-aberto .sacola-flutua,
+html:has(.sacola:not([hidden])) .sacola-flutua {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sacola {
+  --cr-fundo: #f3ebe0;
+  --cr-tinta: #1d120b;
+  --cr-cinza: #74665a;
+  --cr-fio: rgb(29 18 11 / 0.14);
+  --cr-out: cubic-bezier(0.12, 0.75, 0.22, 1);
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vitrine);
+  display: flex;
+  justify-content: flex-end;
+  color: var(--cr-tinta);
+}
+.sacola[hidden] {
+  display: none;
+}
+.sacola__fundo {
+  position: absolute;
+  inset: 0;
+  background: rgb(13 8 6 / 0.6);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.sacola.is-aberta .sacola__fundo {
+  opacity: 1;
+}
+.sacola__painel {
+  position: relative;
+  width: min(460px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cr-fundo);
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.55s var(--cr-out);
+}
+.sacola.is-aberta .sacola__painel {
+  transform: none;
+}
+.sacola__topo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem 1rem;
+  background: var(--cr-fundo);
+  border-bottom: 1px solid var(--cr-tinta);
+}
+.sacola__titulo {
+  margin: 0;
+  font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+.sacola__fechar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(29 18 11 / 0.2);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sacola__vazia,
+.sacola__cheia {
+  padding: 1.4rem 1.5rem 2rem;
+}
+.sacola__vazia[hidden],
+.sacola__cheia[hidden] {
+  display: none;
+}
+.sacola__vazia p {
+  margin-bottom: 1.4rem;
+  line-height: 1.5;
+  color: var(--cr-cinza);
+}
+
+.sacola__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'texto valor' 'passo valor';
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--cr-fio);
+}
+.sacola__item-texto {
+  grid-area: texto;
+}
+.sacola__item-nome {
+  font-weight: 560;
+  line-height: 1.3;
+}
+.sacola__item-detalhe {
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+  color: var(--cr-cinza);
+}
+.sacola__passo {
+  grid-area: passo;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  justify-self: start;
+  border: 1px solid rgb(29 18 11 / 0.22);
+  border-radius: 999px;
+}
+.sacola__passo button,
+.ficha__qtd button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.sacola__passo button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.sacola__qtd {
+  min-width: 1.6rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.sacola__item-valor {
+  grid-area: valor;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sacola__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1.2rem 0 1.6rem;
+  font-size: 1.1rem;
+}
+.sacola__total strong {
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sacola__form {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--cr-tinta);
+}
+.sacola__campo {
+  display: grid;
+  gap: 0.4rem;
+}
+.sacola__campo[hidden] {
+  display: none;
+}
+.sacola__campo span,
+.sacola__recebe legend {
+  font-size: 0.88rem;
+  color: var(--cr-cinza);
+}
+.sacola__campo small {
+  font-size: inherit;
+  opacity: 0.8;
+}
+.sacola__campo input,
+.sacola__campo textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(29 18 11 / 0.25);
+  border-radius: 8px;
+  background: #fbf7f1;
+  color: var(--cr-tinta);
+  font: inherit;
+  font-size: 1rem; /* 16 px: o iPhone não dá zoom ao focar */
+  resize: vertical;
+}
+.sacola__campo input:focus,
+.sacola__campo textarea:focus {
+  outline: 2px solid #a5532a;
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.sacola__recebe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sacola__recebe legend {
+  width: 100%;
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+.sacola__recebe label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.8rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(29 18 11 / 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sacola__recebe label:has(input:checked) {
+  background: var(--cr-tinta);
+  border-color: var(--cr-tinta);
+  color: var(--cr-fundo);
+}
+.sacola__recebe label {
+  position: relative;
+}
+/* o rádio nativo some; a pílula inteira é a escolha (e o foco do teclado aparece nela) */
+.sacola__recebe input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sacola__recebe label:has(input:focus-visible) {
+  outline: 2px solid #a5532a;
+  outline-offset: 2px;
+}
+.sacola__nota {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--cr-cinza);
+}
+.sacola__aviso:empty {
+  display: none;
+}
+.pilula--zap {
+  background: #1f7a4d;
+  color: #fff;
+}
+@media (hover: hover) {
+  .pilula--zap:hover {
+    background: #19663f;
+  }
+}
+.sacola__enviar {
+  width: 100%;
+  min-height: 3.3rem;
+  font-size: 1rem;
+}
+.sacola__enviado {
+  font-size: 0.9rem;
+  color: var(--cr-cinza);
+  text-align: center;
+}
+.sacola__enviado[hidden] {
+  display: none;
+}
+.sacola__enviado button {
+  border: 0;
+  background: none;
+  color: #a5532a;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- na ficha: opções, quantidade e o botão da sacola ---------- */
+.ficha__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+.ficha__opcoes[hidden] {
+  display: none;
+}
+.ficha__opcoes button {
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(29 18 11 / 0.25);
+  border-radius: 999px;
+  background: none;
+  color: #1d120b;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.ficha__opcoes button[aria-checked='true'] {
+  background: #1d120b;
+  border-color: #1d120b;
+  color: #f3ebe0;
+}
+.ficha__qtd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid rgb(29 18 11 / 0.25);
+  border-radius: 999px;
+}
+.ficha__qtd span {
+  min-width: 1.6rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ficha__poe {
+  flex: 1;
+  min-width: 12rem;
+}
+.ficha__delivery {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.88rem;
+  color: #74665a;
+  border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 760px) {
+  .sacola {
+    align-items: flex-end;
+  }
+  .sacola__painel {
+    height: auto;
+    max-height: 92svh;
+    border-radius: 18px 18px 0 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  .sacola__vazia,
+  .sacola__cheia {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+  .sacola-flutua {
+    left: var(--margem);
+    justify-content: center;
+  }
+  /* no celular a ficha é uma folha com os botões no pé: o flutuante sai da frente */
+  html.dialogo-aberto .sacola-flutua {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ficha__poe {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sacola__painel {
+    transition: none;
+  }
+  .sacola-flutua.is-pulo {
+    animation: none;
+  }
+}

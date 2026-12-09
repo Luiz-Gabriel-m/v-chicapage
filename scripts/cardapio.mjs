@@ -57,14 +57,16 @@ function trataNome(bruto) {
   return { nome: frase(n.replace(/\s+\.$/, '')), etiqueta };
 }
 
+// preço para a lista (texto) e para a sacola: valor, "a partir de" e opções com nome (Urso M / G)
 function precos(p) {
   const lista = (p.prices || []).filter((x) => typeof x.price === 'number');
-  if (!lista.length) return { texto: '', valor: 0 };
-  if (lista.length === 1) return { texto: (p.min_price_flag ? 'a partir de ' : '') + real(lista[0].price), valor: lista[0].price };
+  if (!lista.length) return { texto: '', valor: 0, apartir: false, opcoes: [] };
+  const menor = Math.min(...lista.map((x) => x.price));
+  if (lista.length === 1) return { texto: (p.min_price_flag ? 'a partir de ' : '') + real(lista[0].price), valor: lista[0].price, apartir: !!p.min_price_flag, opcoes: [] };
   const nomes = lista.map((x) => limpa(x.name));
   const distintos = new Set(nomes).size === lista.length && nomes.every(Boolean);
-  if (distintos) return { texto: lista.map((x) => `${limpa(x.name)} ${real(x.price)}`).join(' · '), valor: lista[0].price, curto: `a partir de ${real(Math.min(...lista.map((x) => x.price)))}` };
-  return { texto: `a partir de ${real(Math.min(...lista.map((x) => x.price)))}`, valor: lista[0].price };
+  if (distintos) return { texto: lista.map((x) => `${limpa(x.name)} ${real(x.price)}`).join(' · '), valor: menor, curto: `a partir de ${real(menor)}`, apartir: false, opcoes: lista.map((x) => [limpa(x.name), x.price]) };
+  return { texto: `a partir de ${real(menor)}`, valor: menor, apartir: true, opcoes: [] };
 }
 
 async function baixaFoto(p) {
@@ -146,7 +148,7 @@ const n2 = (i) => String(i + 1).padStart(2, '0');
 
 // cada item é um botão que abre o produto em tela cheia (src/js/produto.js lê os data-* e os textos)
 const item = (it) => `
-            <li class="item"${it.foto ? ` data-foto="${it.foto.grande}"` : ''} data-nome="${esc(it.nome)}" data-preco="${esc(it.preco.texto)}">
+            <li class="item"${it.foto ? ` data-foto="${it.foto.grande}"` : ''} data-nome="${esc(it.nome)}" data-preco="${esc(it.preco.texto)}" data-valor="${it.preco.valor}"${it.preco.apartir ? ' data-apartir' : ''}${it.preco.opcoes.length ? ` data-opcoes="${esc(JSON.stringify(it.preco.opcoes))}"` : ''}>
               <button class="item__botao" type="button" aria-haspopup="dialog">
                 ${it.foto ? `<img class="item__foto" src="${it.foto.pequena}" width="176" height="176" alt="" loading="lazy" decoding="async" />` : '<span class="item__foto item__foto--vazia" aria-hidden="true"></span>'}
                 <span class="item__texto">
