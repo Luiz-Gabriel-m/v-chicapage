@@ -47,7 +47,11 @@ src/js/cenas.js               ROTEIRO: capítulos, telas de rolagem, câmera (re
 src/js/filme.js               motor: canvas preso, rolagem → t, perseguição com teto, textos por marco, âncoras, legendas
 src/js/core/rolagem.js        Lenis + freio (folga máx. 0,3 tela ≈ 1,8 tela/s), .is-scrolling, irPara com véu
 src/js/core/barra.js          barra de rolagem própria arrastável
-src/js/cardapio.js            cardápio: cúpula sobre o fim do filme, nav em tinta, categoria/foto em foco, horário ao vivo
+src/js/cardapio.js            cardápio: fechado até "Ver cardápio", categorias em sanfona (<details>), cúpula, nav em tinta, foto em foco, horário ao vivo
+src/js/ficha.js               ficha do produto: clicar num item abre foto grande, texto inteiro, preço e pedidos (← → anda na categoria)
+src/js/loader.js              pré-carregamento com o logo que se enche (espera a 1ª pintura e as fontes, máx. 7 s)
+src/js/core/dialogo.js        diálogo comum (vitrine e ficha): trava rolagem, fundo inerte, foco preso, Esc
+src/css/sections/ficha.css    ficha + .carregando (o fruto do cacau que enche: o aviso de carregando dentro do site)
 src/css/sections/cardapio.css identidade do cardápio (papel creme, Playfair itálico, foto redonda com anel; celular em uma coluna)
 src/js/vitrine.js, menu.js    diálogo com foco preso / menu do celular
 ```

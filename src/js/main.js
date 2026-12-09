@@ -5,6 +5,8 @@ import { criaBarra } from './core/barra.js';
 import { criaVitrine } from './vitrine.js';
 import { criaMenu } from './menu.js';
 import { criaCardapio } from './cardapio.js';
+import { criaLoader } from './loader.js';
+import { criaFicha } from './ficha.js';
 
 const html = document.documentElement;
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,9 +16,19 @@ try {
   /* navegador antigo */
 }
 
+const loader = criaLoader({ reduzido });
 const secao = document.getElementById('filme');
 const filme = criaFilme({ secao, reduzido });
-const cardapio = criaCardapio({ reduzido });
+const cardapio = criaCardapio({
+  reduzido,
+  // abriu/fechou o cardápio ou uma categoria: a página mudou de altura
+  aoMudarAltura: () => {
+    cardapio.mede();
+    rolagem.redimensiona();
+    barra.mede();
+    cardapio.atualiza(window.scrollY);
+  },
+});
 const rolagem = criaRolagem({ reduzido, aoRolar: () => filme.acorda() });
 const barra = criaBarra({ salto: (y) => rolagem.salto(y) });
 
@@ -42,6 +54,7 @@ const segue = () => {
 
 const menu = criaMenu({ para, segue });
 criaVitrine({ para, segue, antesDeAbrir: () => menu.fecha() });
+criaFicha({ para, segue, antesDeAbrir: () => menu.fecha() });
 
 // ---- índice: a sala atual fica branca ----
 const linksSala = [...document.querySelectorAll('[data-sala]')];
@@ -105,6 +118,7 @@ window.addEventListener('resize', () => {
 });
 
 async function boot() {
+  rolagem.para(); // travada atrás do pré-carregamento
   await filme.inicia();
   cardapio.mede();
   barra.mede();
@@ -131,6 +145,15 @@ async function boot() {
     barra.mede();
     rolagem.redimensiona();
   });
+
+  // o pré-carregamento sai quando a primeira pintura está na tela e as fontes chegaram (no máximo 7 s);
+  // aberto direto no cardápio, o filme não aparece: só as fontes
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const noCardapio = y != null && y >= cardapio.topo - filme.telaH;
+  await Promise.race([Promise.all([noCardapio ? null : filme.quandoPronto, document.fonts?.ready]), espera(7000)]);
+  await loader.fim();
+  rolagem.segue();
+  filme.acorda();
 }
 
 boot();

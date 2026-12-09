@@ -1,0 +1,103 @@
+/* Pré-carregamento: o logo da Vó Chica que se enche. Só existe com JS (html.js); sem JS a página
+   abre direto. O boot-flag.js liga html.is-carregando e o tira sozinho em 12 s se o JS falhar. */
+.loader {
+  display: none;
+}
+.js .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.6rem;
+  background: var(--cor-fundo);
+  color: var(--cor-creme);
+  transition: opacity 0.55s cubic-bezier(0.12, 0.75, 0.22, 1) 0.4s, visibility 0s linear 0.95s;
+}
+/* falha do JS: o boot-flag tira a classe e o loader some sem animação */
+html.js:not(.is-carregando) .loader:not(.is-saindo) {
+  display: none;
+}
+.loader__logo {
+  position: relative;
+  width: clamp(150px, 15vw, 200px);
+  aspect-ratio: 640 / 475;
+}
+.loader__logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* o logo apagado respira enquanto o JS ainda não chegou para enchê-lo */
+.loader__base {
+  opacity: 0.16;
+  animation: loader-respira 1.4s ease-in-out infinite alternate;
+}
+.loader.is-vivo .loader__base {
+  animation: none;
+}
+@keyframes loader-respira {
+  to {
+    opacity: 0.32;
+  }
+}
+.loader__cheio {
+  clip-path: inset(100% 0 0 0);
+}
+.loader__texto {
+  display: flex;
+  gap: 0.9rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(243 235 226 / 0.6);
+}
+.loader__texto strong {
+  font-weight: 400;
+  color: var(--cor-creme);
+  font-variant-numeric: tabular-nums;
+}
+.loader > * {
+  transition: transform 0.5s cubic-bezier(0.6, 0, 0.86, 0.3), opacity 0.5s cubic-bezier(0.6, 0, 0.86, 0.3);
+}
+.loader > :nth-child(2) {
+  transition-delay: 0.06s;
+}
+.loader.is-saindo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader.is-saindo > * {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+}
+
+/* enquanto carrega: página travada, nav e textos do hero esperando para entrar */
+html.is-carregando {
+  overflow: hidden;
+}
+html.is-carregando .nav {
+  opacity: 0;
+}
+html.is-carregando .cena.is-on > *,
+html.is-carregando .cena.is-on .cena__lado > * {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .loader {
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .loader.is-saindo > * {
+    transform: none;
+  }
+  .loader__base {
+    animation: none;
+  }
+}

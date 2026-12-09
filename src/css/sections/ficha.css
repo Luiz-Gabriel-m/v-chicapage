@@ -1,0 +1,303 @@
+/* A ficha do produto: papel creme do cardápio, foto no círculo com o anel, texto inteiro e pedidos.
+   No celular vira uma folha de baixo para cima, com os botões de pedido presos no pé. */
+.ficha {
+  --cr-fundo: #f3ebe0;
+  --cr-tinta: #1d120b;
+  --cr-cinza: #74665a;
+  --cr-acento: #a5532a;
+  --cr-out: cubic-bezier(0.12, 0.75, 0.22, 1);
+  --cr-inout: cubic-bezier(0.72, 0, 0.14, 1);
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vitrine);
+  display: flex;
+  color: var(--cr-tinta);
+}
+.ficha[hidden] {
+  display: none;
+}
+.ficha__fundo {
+  position: absolute;
+  inset: 0;
+  background: rgb(13 8 6 / 0.72);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.ficha.is-aberta .ficha__fundo {
+  opacity: 1;
+}
+.ficha__painel {
+  position: relative;
+  width: min(1120px, calc(100% - 2 * var(--margem)));
+  max-height: calc(100% - 4rem);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(2.5rem, 6vh, 4rem) clamp(2rem, 4vw, 4rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cr-fundo);
+  border-radius: 6px;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.45s ease, transform 0.6s var(--cr-out);
+}
+.ficha.is-aberta .ficha__painel {
+  opacity: 1;
+  transform: none;
+}
+.ficha__fechar {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(29 18 11 / 0.2);
+  border-radius: 50%;
+  background: var(--cr-fundo);
+  color: var(--cr-tinta);
+  cursor: pointer;
+}
+
+/* ---------- a foto no círculo ---------- */
+.ficha__figura {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 58vh);
+  aspect-ratio: 1;
+  margin: 6.5%;
+}
+.ficha__anel {
+  position: absolute;
+  inset: -6.5%;
+  width: 113%;
+  height: 113%;
+  max-width: none;
+  overflow: visible;
+  fill: none;
+  stroke: var(--cr-tinta);
+  stroke-width: 0.22;
+  transform-origin: 50% 50%;
+  transform-box: border-box;
+  transition: transform 0.9s var(--cr-inout);
+}
+.ficha__anel line {
+  stroke-width: 0.4;
+  stroke-linecap: round;
+}
+.ficha__foto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e4d8c7;
+}
+.ficha__foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: circle(0% at 50% 50%);
+  transform: rotate(-20deg);
+}
+.ficha__foto img.is-on {
+  clip-path: circle(71% at 50% 50%);
+  transform: none;
+  transition: clip-path 0.9s var(--cr-inout), transform 0.9s var(--cr-inout);
+}
+.ficha__foto.is-vazia {
+  background: #2a1810 url('/img/marca.png') center / 38% no-repeat;
+}
+
+/* ---------- o fruto do cacau que enche: o "carregando" do site ---------- */
+.carregando {
+  position: relative;
+  width: 40px;
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.is-carregando > .carregando {
+  opacity: 1;
+}
+.carregando__traco {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.carregando__veio {
+  stroke-opacity: 0.5;
+}
+.carregando__enche {
+  fill: #c47a35;
+  transform: translateY(100px);
+}
+.is-carregando > .carregando .carregando__enche {
+  animation: carregando-enche 1.6s cubic-bezier(0.72, 0, 0.14, 1) infinite;
+}
+@keyframes carregando-enche {
+  0% {
+    transform: translateY(100px);
+    fill: #7f8a52;
+  }
+  45% {
+    fill: #c47a35;
+  }
+  80%,
+  100% {
+    transform: translateY(0);
+    fill: #7a4526;
+  }
+}
+
+/* ---------- o texto ---------- */
+.ficha__categoria {
+  margin-bottom: 0.9rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cr-cinza);
+}
+.ficha__nome {
+  margin: 0 0 1rem;
+  font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 3.6vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ficha__preco {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--cr-tinta);
+  font-size: 1.25rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.ficha__desc {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #4d4036;
+  text-wrap: pretty;
+}
+.ficha__desc:empty,
+.ficha__etiqueta:empty {
+  display: none;
+}
+.ficha__etiqueta {
+  margin-top: 0.9rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cr-acento);
+}
+.ficha__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+}
+.ficha__botoes .pilula {
+  min-height: 3rem;
+}
+.ficha__passos {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--cr-cinza);
+}
+.ficha__passos button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(29 18 11 / 0.25);
+  border-radius: 50%;
+  background: none;
+  color: var(--cr-tinta);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+@media (hover: hover) {
+  .ficha__passos button:hover,
+  .ficha__fechar:hover {
+    background: var(--cr-tinta);
+    color: var(--cr-fundo);
+  }
+}
+
+/* ---------- celular: folha que sobe, pedidos presos no pé ---------- */
+@media (max-width: 760px) {
+  .ficha__painel {
+    width: 100%;
+    max-height: 92svh;
+    margin: auto 0 0;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 3.6rem var(--margem) 0;
+    border-radius: 18px 18px 0 0;
+    transform: translate3d(0, 100%, 0);
+    transition: opacity 0.3s ease, transform 0.55s var(--cr-out);
+  }
+  .ficha__figura {
+    width: min(68vw, 34svh);
+  }
+  .ficha__nome {
+    font-size: 2.2rem;
+  }
+  .ficha__botoes {
+    position: sticky;
+    bottom: 0;
+    margin: 1.4rem calc(-1 * var(--margem)) 0;
+    padding: 0.8rem var(--margem) calc(0.8rem + env(safe-area-inset-bottom));
+    background: var(--cr-fundo);
+    border-top: 1px solid rgb(29 18 11 / 0.1);
+  }
+  .ficha__botoes .pilula {
+    flex: 1;
+    justify-content: center;
+  }
+  .ficha__passos {
+    order: -1;
+    justify-content: space-between;
+    margin: 0 0 1rem;
+  }
+  .ficha__texto {
+    display: flex;
+    flex-direction: column;
+  }
+  .ficha__categoria {
+    order: -2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha__painel,
+  .ficha__foto img.is-on,
+  .ficha__anel {
+    transition: opacity 0.2s ease !important;
+    transform: none !important;
+  }
+  .is-carregando > .carregando .carregando__enche {
+    animation-duration: 3s;
+  }
+}

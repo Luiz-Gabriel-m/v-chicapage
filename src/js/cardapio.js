@@ -26,7 +26,7 @@ function topoAbsoluto(el) {
   return y;
 }
 
-export function criaCardapio({ reduzido }) {
+export function criaCardapio({ reduzido, aoMudarAltura = () => {} }) {
   const sec = document.getElementById('cardapio');
   if (!sec) return { mede() {}, atualiza() {}, ativo: () => false, yDoGrupo: () => null };
   const html = document.documentElement;
@@ -38,6 +38,10 @@ export function criaCardapio({ reduzido }) {
   const fotos = [...sec.querySelectorAll('.cardapio__foto img')];
   const anel = sec.querySelector('.cardapio__anel');
   const legenda = sec.querySelector('.cardapio__legenda');
+  const listas = sec.querySelector('.cardapio__listas');
+  const resumo = sec.querySelector('.cardapio__abre');
+  const botaoAbre = sec.querySelector('[data-abre-cardapio]');
+  let visiveis = []; // só os itens das categorias abertas têm posição
 
   let topo = 0, altura = 0, vh = 1, largo = true, navH = 60;
   let topoGrupos = [], topoItens = [], chipX = [];
@@ -50,7 +54,10 @@ export function criaCardapio({ reduzido }) {
     topo = topoAbsoluto(sec);
     altura = sec.offsetHeight;
     topoGrupos = grupos.map(topoAbsoluto);
-    topoItens = itens.map(topoAbsoluto);
+    visiveis = listas.hidden ? [] : itens.filter((el) => el.closest('details')?.open);
+    topoItens = visiveis.map(topoAbsoluto);
+    itens[itemAtual]?.classList.remove('is-foco');
+    itemAtual = -1;
     chipX = chips ? [...chips.children].map((c) => c.offsetLeft - 16) : [];
     raioAntes = -1;
   }
@@ -66,8 +73,10 @@ export function criaCardapio({ reduzido }) {
     if (ocupada || !fotoAlvo) return;
     const { url, nome } = fotoAlvo;
     fotoAlvo = null;
-    if (legenda) legenda.textContent = nome;
-    if (url === fotoAtual) return;
+    if (url === fotoAtual) {
+      if (legenda) legenda.textContent = nome;
+      return;
+    }
     ocupada = true;
     fotoAtual = url;
     const atual = fotos.find((f) => f.classList.contains('is-topo')) || fotos[0];
@@ -76,6 +85,7 @@ export function criaCardapio({ reduzido }) {
     nova.loading = 'eager';
     nova.src = url;
     const mostra = () => {
+      if (legenda) legenda.textContent = nome; // a legenda troca junto com a foto
       atual.classList.remove('is-topo');
       nova.classList.add('is-topo');
       void nova.offsetWidth; // garante o estado inicial (fechado) antes de abrir
@@ -94,7 +104,9 @@ export function criaCardapio({ reduzido }) {
   function marcaGrupo(i) {
     if (i === grupoAtual) return;
     grupoAtual = i;
-    nomes.forEach((n, k) => {
+    // fechado, o título é "Cardápio" (-1); aberto, o nome da categoria da vez
+    nomes.forEach((n) => {
+      const k = Number(n.dataset.grupoNome);
       n.classList.toggle('is-on', k === i);
       n.classList.toggle('is-acima', k < i);
     });
@@ -119,11 +131,14 @@ export function criaCardapio({ reduzido }) {
     if (y + vh < topo) return;
     // categoria da vez: a última cujo topo passou de 40% da tela
     const linha = y + vh * 0.4;
-    let g = 0;
-    for (let k = 0; k < topoGrupos.length; k++) if (topoGrupos[k] <= linha) g = k;
+    let g = -1;
+    if (!listas.hidden) {
+      g = 0;
+      for (let k = 0; k < topoGrupos.length; k++) if (topoGrupos[k] <= linha) g = k;
+    }
     marcaGrupo(g);
     // item em foco (computador): o que cruza a metade da tela
-    if (largo) {
+    if (largo && visiveis.length) {
       const meio = y + vh * 0.5;
       let a = 0, b = topoItens.length - 1, i = 0;
       while (a <= b) {
@@ -134,14 +149,36 @@ export function criaCardapio({ reduzido }) {
         } else b = m - 1;
       }
       if (i !== itemAtual) {
-        itens[itemAtual]?.classList.remove('is-foco');
+        visiveis[itemAtual]?.classList.remove('is-foco');
         itemAtual = i;
-        const el = itens[i];
+        const el = visiveis[i];
         el.classList.add('is-foco');
         if (el.dataset.foto) pedeFoto(el.dataset.foto, el.dataset.nome);
       }
     }
   }
+
+  // ---- fechado até pedir: o botão mostra a lista; cada categoria abre e fecha sozinha ----
+  function abreLista() {
+    if (!listas.hidden) return;
+    listas.hidden = false;
+    resumo.hidden = true;
+    botaoAbre?.setAttribute('aria-expanded', 'true');
+  }
+  let tempoAltura = 0;
+  function mudouAltura() {
+    aoMudarAltura();
+    // a sanfona desliza 0,6 s: mede de novo quando ela assenta
+    clearTimeout(tempoAltura);
+    tempoAltura = setTimeout(aoMudarAltura, 650);
+  }
+  botaoAbre?.addEventListener('click', () => {
+    abreLista();
+    mudouAltura();
+    listas.querySelector('summary')?.focus({ preventScroll: true });
+  });
+  // toggle não borbulha: escuta na captura
+  sec.addEventListener('toggle', (e) => { if (e.target.matches?.('details')) mudouAltura(); }, true);
 
   // passar o mouse num item também troca a foto
   sec.addEventListener('pointerover', (e) => {
@@ -190,7 +227,11 @@ export function criaCardapio({ reduzido }) {
     // destino de um link de categoria: o topo do grupo, abaixo da nav (e das categorias no celular)
     yDoGrupo(id) {
       const el = document.getElementById(id);
-      if (!el || !sec.contains(el)) return null;
+      if (!el || !sec.contains(el) || !el.matches('details')) return null;
+      // link de categoria: abre o cardápio e a categoria antes de medir o destino
+      abreLista();
+      if (!el.open) el.open = true;
+      aoMudarAltura();
       const folga = largo ? vh * 0.2 : navH + (chips?.offsetHeight || 0) + 12;
       return Math.max(0, topoAbsoluto(el) - folga);
     },

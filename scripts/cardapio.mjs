@@ -144,15 +144,18 @@ const anel = Array.from({ length: 12 }, (_, i) => {
 const primeiraFoto = grupos.flatMap((g) => g.itens).find((i) => i.foto)?.foto.grande || '';
 const n2 = (i) => String(i + 1).padStart(2, '0');
 
+// cada item é um botão que abre o produto em tela cheia (src/js/produto.js lê os data-* e os textos)
 const item = (it) => `
-            <li class="item"${it.foto ? ` data-foto="${it.foto.grande}"` : ''} data-nome="${esc(it.nome)}">
-              ${it.foto ? `<img class="item__foto" src="${it.foto.pequena}" width="176" height="176" alt="" loading="lazy" decoding="async" />` : '<span class="item__foto item__foto--vazia" aria-hidden="true"></span>'}
-              <div class="item__texto">
-                <p class="item__linha"><span class="item__nome">${esc(it.nome)}</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">${esc(it.preco.curto || it.preco.texto)}</span></p>
-                ${it.desc ? `<p class="item__desc">${esc(it.desc)}</p>` : ''}
-                ${it.preco.curto ? `<p class="item__desc">${esc(it.preco.texto)}</p>` : ''}
-                ${it.etiqueta ? `<p class="item__etiqueta">${esc(it.etiqueta)}</p>` : ''}
-              </div>
+            <li class="item"${it.foto ? ` data-foto="${it.foto.grande}"` : ''} data-nome="${esc(it.nome)}" data-preco="${esc(it.preco.texto)}">
+              <button class="item__botao" type="button" aria-haspopup="dialog">
+                ${it.foto ? `<img class="item__foto" src="${it.foto.pequena}" width="176" height="176" alt="" loading="lazy" decoding="async" />` : '<span class="item__foto item__foto--vazia" aria-hidden="true"></span>'}
+                <span class="item__texto">
+                  <span class="item__linha"><span class="item__nome">${esc(it.nome)}</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">${esc(it.preco.curto || it.preco.texto)}</span></span>
+                  ${it.desc ? `<span class="item__desc">${esc(it.desc)}</span>` : ''}
+                  ${it.preco.curto ? `<span class="item__desc item__desc--precos">${esc(it.preco.texto)}</span>` : ''}
+                  ${it.etiqueta ? `<span class="item__etiqueta">${esc(it.etiqueta)}</span>` : ''}
+                </span>
+              </button>
             </li>`;
 
 const html = `<!-- cardapio:inicio (gerado por npm run cardapio a partir do Goomer; não edite à mão) -->
@@ -161,11 +164,12 @@ const html = `<!-- cardapio:inicio (gerado por npm run cardapio a partir do Goom
     <div class="cardapio__palco">
       <div class="cardapio__lado">
         <p class="cardapio__rotulo">(Cardápio)</p>
-        <h2 class="cardapio__nome" id="cardapio-titulo" aria-live="polite">
-          ${grupos.map((g, i) => `<span class="cardapio__nome-item${i === 0 ? ' is-on' : ''}" data-grupo-nome="${i}">${esc(g.nome)}</span>`).join('\n          ')}
+        <h2 class="cardapio__nome" id="cardapio-titulo">
+          <span class="cardapio__nome-item is-on" data-grupo-nome="-1">Cardápio</span>
+          ${grupos.map((g, i) => `<span class="cardapio__nome-item" data-grupo-nome="${i}" aria-hidden="true">${esc(g.nome)}</span>`).join('\n          ')}
         </h2>
         <ol class="cardapio__indice">
-          ${grupos.map((g, i) => `<li><a href="#${g.id}" data-grupo-link="${i}"${i === 0 ? ' class="is-atual"' : ''}><span>${n2(i)}</span> ${esc(g.nome)}</a></li>`).join('\n          ')}
+          ${grupos.map((g, i) => `<li><a href="#${g.id}" data-grupo-link="${i}"><span>${n2(i)}</span> ${esc(g.nome)}</a></li>`).join('\n          ')}
         </ol>
       </div>
       <figure class="cardapio__circulo" aria-hidden="true">
@@ -178,18 +182,26 @@ const html = `<!-- cardapio:inicio (gerado por npm run cardapio a partir do Goom
       </figure>
     </div>
 
-    <div class="cardapio__listas">
+    <div class="cardapio__abre">
+      <p class="cardapio__resumo">${grupos.reduce((n, g) => n + g.itens.length, 0)} itens em ${grupos.length} categorias, com descrição e preço. Abra o cardápio e escolha uma categoria.</p>
+      <ul class="cardapio__categorias">
+        ${grupos.map((g, i) => `<li><a href="#${g.id}" data-grupo-link="${i}"><span class="item__nome">${esc(g.nome)}</span><span class="item__pontos" aria-hidden="true"></span><span class="cardapio__conta">${g.itens.length} itens</span></a></li>`).join('\n        ')}
+      </ul>
+      <button class="pilula pilula--tinta cardapio__botao" type="button" data-abre-cardapio aria-expanded="false" aria-controls="cardapio-listas">Ver cardápio</button>
+    </div>
+
+    <div class="cardapio__listas" id="cardapio-listas" hidden>
       <nav class="cardapio__chips" aria-label="Categorias do cardápio">
         ${grupos.map((g, i) => `<a href="#${g.id}" data-grupo-link="${i}"${i === 0 ? ' class="is-atual"' : ''}>${esc(g.nome)}</a>`).join('\n        ')}
       </nav>
       ${grupos
         .map(
           (g, i) => `
-      <div class="cardapio__grupo" id="${g.id}" data-grupo="${i}">
-        <h3 class="cardapio__grupo-nome"><span>${n2(i)}</span> ${esc(g.nome)} <small>${g.itens.length} itens</small></h3>
+      <details class="cardapio__grupo" id="${g.id}" data-grupo="${i}">
+        <summary class="cardapio__grupo-nome"><h3><span>${n2(i)}</span> ${esc(g.nome)}</h3><small>${g.itens.length} itens</small><span class="cardapio__mais" aria-hidden="true"></span></summary>
         <ul class="cardapio__itens">${g.itens.map(item).join('')}
         </ul>
-      </div>`,
+      </details>`,
         )
         .join('')}
     </div>

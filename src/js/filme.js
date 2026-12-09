@@ -30,6 +30,9 @@ export function criaFilme({ secao, reduzido }) {
   const depois = document.getElementById('cardapio');
 
   const N = CAPITULOS.length;
+  // resolve no primeiro quadro desenhado (o pré-carregamento espera por ele)
+  let avisaPronto;
+  const quandoPronto = new Promise((r) => (avisaPronto = r));
   const cenas = cenasEl.map((el) => ({
     el,
     cap: Number(el.dataset.cap),
@@ -247,6 +250,7 @@ export function criaFilme({ secao, reduzido }) {
     if (ok && !pronto) {
       pronto = true;
       secao.classList.add('is-pronto');
+      avisaPronto();
     }
     return ok;
   }
@@ -455,6 +459,7 @@ export function criaFilme({ secao, reduzido }) {
       acorda();
     },
     rolagemDoT,
+    quandoPronto,
     aoMudarSala: (fn) => aoMudarSala.add(fn),
     aCadaQuadro: (fn) => {
       extras.add(fn);
