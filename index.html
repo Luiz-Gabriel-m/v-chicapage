@@ -26,8 +26,14 @@
     "description": "Loja de chocolates e cafeteria em Toledo, MG.",
     "image": "/og.jpg",
     "servesCuisine": ["Chocolates", "Café", "Doces"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Toledo", "addressRegion": "MG", "addressCountry": "BR" },
-    "hasMenu": "https://v-chica-chocolates.goomer.app/",
+    "telephone": "+55 35 99925-8433",
+    "address": { "@type": "PostalAddress", "streetAddress": "Rua João Carvalho, 320, Centro", "addressLocality": "Toledo", "addressRegion": "MG", "postalCode": "37630-000", "addressCountry": "BR" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "12:00" }
+    ],
+    "hasMenu": "#cardapio",
+    "acceptsReservations": false,
     "sameAs": ["https://www.instagram.com/vochicachocolates/"]
   }
   </script>
@@ -42,6 +48,7 @@
   <link rel="stylesheet" href="/src/css/layout.css" />
   <link rel="stylesheet" href="/src/css/sections/nav.css" />
   <link rel="stylesheet" href="/src/css/sections/filme.css" />
+  <link rel="stylesheet" href="/src/css/sections/cardapio.css" />
   <link rel="stylesheet" href="/src/css/sections/vitrine.css" />
   <link rel="stylesheet" href="/src/css/sections/rodape.css" />
   <link rel="stylesheet" href="/src/css/sections/vl-tech-credit-bar.css" />
@@ -61,6 +68,7 @@
         <li><a href="#chocolates" data-sala="4">Chocolates <span>V</span></a></li>
         <li><a href="#cafeteria" data-sala="5">Cafeteria <span>VI</span></a></li>
         <li><a href="#visite" data-sala="6">Visite <span>VII</span></a></li>
+        <li><a href="#cardapio" data-sala="7">Cardápio <span>VIII</span></a></li>
       </ol>
     </nav>
 
@@ -94,6 +102,7 @@
         <li><a href="#chocolates" data-sala="4">Chocolates <span>V</span></a></li>
         <li><a href="#cafeteria" data-sala="5">Cafeteria <span>VI</span></a></li>
         <li><a href="#visite" data-sala="6">Visite <span>VII</span></a></li>
+        <li><a href="#cardapio" data-sala="7">Cardápio <span>VIII</span></a></li>
       </ol>
     </nav>
     <div class="menu__pe">
@@ -168,7 +177,7 @@
         <div class="cena cena--pe" data-cap="7" data-de="0.1" data-ate="0.8">
           <h2 class="frase">A mesa fica <em>na cafeteria</em>.</h2>
           <p class="apoio">Cappuccino com fatia de bolo, pão de queijo, brownie com sorvete e o virado de banana, receita da Vó Chica.</p>
-          <a class="pilula pilula--contorno" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Ver o cardápio</a>
+          <a class="pilula pilula--contorno" href="#cardapio">Ver o cardápio</a>
         </div>
 
         <!-- 8 · o fecho: a mesma galeria -->
@@ -194,6 +203,1188 @@
       <div class="ancora" id="cafeteria" data-ancora="7"></div>
       <div class="ancora" id="visite" data-ancora="8"></div>
     </section>
+
+  <!-- cardapio:inicio (gerado por npm run cardapio a partir do Goomer; não edite à mão) -->
+  <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo" data-horario='[["09:00","12:00"],null,["09:00","18:00"],["09:00","18:00"],["09:00","18:00"],["09:00","18:00"],["09:00","18:00"]]'>
+    <div class="cardapio__corpo">
+    <div class="cardapio__palco">
+      <div class="cardapio__lado">
+        <p class="cardapio__rotulo">(Cardápio)</p>
+        <h2 class="cardapio__nome" id="cardapio-titulo" aria-live="polite">
+          <span class="cardapio__nome-item is-on" data-grupo-nome="0">Comidinhas</span>
+          <span class="cardapio__nome-item" data-grupo-nome="1">Sobremesas</span>
+          <span class="cardapio__nome-item" data-grupo-nome="2">Presentes</span>
+          <span class="cardapio__nome-item" data-grupo-nome="3">Cestas</span>
+          <span class="cardapio__nome-item" data-grupo-nome="4">Natal</span>
+        </h2>
+        <ol class="cardapio__indice">
+          <li><a href="#cat-comidinhas" data-grupo-link="0" class="is-atual"><span>01</span> Comidinhas</a></li>
+          <li><a href="#cat-sobremesas" data-grupo-link="1"><span>02</span> Sobremesas</a></li>
+          <li><a href="#cat-presentes" data-grupo-link="2"><span>03</span> Presentes</a></li>
+          <li><a href="#cat-cestas" data-grupo-link="3"><span>04</span> Cestas</a></li>
+          <li><a href="#cat-natal" data-grupo-link="4"><span>05</span> Natal</a></li>
+        </ol>
+      </div>
+      <figure class="cardapio__circulo" aria-hidden="true">
+        <svg class="cardapio__anel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46.6"/><line x1="50.00" y1="0.80" x2="50.00" y2="2.60"/><line x1="74.60" y1="7.39" x2="73.70" y2="8.95"/><line x1="92.61" y1="25.40" x2="91.05" y2="26.30"/><line x1="99.20" y1="50.00" x2="97.40" y2="50.00"/><line x1="92.61" y1="74.60" x2="91.05" y2="73.70"/><line x1="74.60" y1="92.61" x2="73.70" y2="91.05"/><line x1="50.00" y1="99.20" x2="50.00" y2="97.40"/><line x1="25.40" y1="92.61" x2="26.30" y2="91.05"/><line x1="7.39" y1="74.60" x2="8.95" y2="73.70"/><line x1="0.80" y1="50.00" x2="2.60" y2="50.00"/><line x1="7.39" y1="25.40" x2="8.95" y2="26.30"/><line x1="25.40" y1="7.39" x2="26.30" y2="8.95"/></svg>
+        <div class="cardapio__foto">
+          <img class="is-on" src="/img/cardapio/12917068-261124114913.webp" alt="" width="720" height="720" loading="lazy" decoding="async" />
+          <img src="/img/cardapio/12917068-261124114913.webp" alt="" width="720" height="720" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="cardapio__legenda"></figcaption>
+      </figure>
+    </div>
+
+    <div class="cardapio__listas">
+      <nav class="cardapio__chips" aria-label="Categorias do cardápio">
+        <a href="#cat-comidinhas" data-grupo-link="0" class="is-atual">Comidinhas</a>
+        <a href="#cat-sobremesas" data-grupo-link="1">Sobremesas</a>
+        <a href="#cat-presentes" data-grupo-link="2">Presentes</a>
+        <a href="#cat-cestas" data-grupo-link="3">Cestas</a>
+        <a href="#cat-natal" data-grupo-link="4">Natal</a>
+      </nav>
+      
+      <div class="cardapio__grupo" id="cat-comidinhas" data-grupo="0">
+        <h3 class="cardapio__grupo-nome"><span>01</span> Comidinhas <small>19 itens</small></h3>
+        <ul class="cardapio__itens">
+            <li class="item" data-foto="/img/cardapio/12917068-261124114913.webp" data-nome="Pausa perfeita">
+              <img class="item__foto" src="/img/cardapio/12917068-261124114913-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Pausa perfeita</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 21,90</span></p>
+                <p class="item__desc">1 cappuccino + fatia de bolo</p>
+                
+                <p class="item__etiqueta">Combo especial</p>
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12700856-261208124608.webp" data-nome="Torta de Palmito">
+              <img class="item__foto" src="/img/cardapio/12700856-261208124608-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torta de Palmito</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 13,90</span></p>
+                <p class="item__desc">Deliciosa massa, com recheio de palmito cremoso.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/10641158-261120140507.webp" data-nome="Torta de Frango">
+              <img class="item__foto" src="/img/cardapio/10641158-261120140507-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torta de Frango</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 13,90</span></p>
+                <p class="item__desc">Deliciosa massa e recheio cremoso de frango</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12920307-261203195552.webp" data-nome="Empada de Frango">
+              <img class="item__foto" src="/img/cardapio/12920307-261203195552-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Empada de Frango</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 8,90</span></p>
+                <p class="item__desc">Empada recheada de frango</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12920304-261203195555.webp" data-nome="Empada de Costela">
+              <img class="item__foto" src="/img/cardapio/12920304-261203195555-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Empada de Costela</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 8,90</span></p>
+                <p class="item__desc">Empada recheada de costela</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12966776-261203195656.webp" data-nome="Empada de Palmito">
+              <img class="item__foto" src="/img/cardapio/12966776-261203195656-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Empada de Palmito</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 8,90</span></p>
+                <p class="item__desc">Empada recheada de Palmito</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12862280-261114122008.webp" data-nome="Tosta Peito de Peru">
+              <img class="item__foto" src="/img/cardapio/12862280-261114122008-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Tosta Peito de Peru</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 13,90</span></p>
+                <p class="item__desc">Feito no pão de forma, recheada de requeijão, peito de peru, mussarela, tomate e orégano.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231725-261114122008.webp" data-nome="Tosta Presunto e Mussarela">
+              <img class="item__foto" src="/img/cardapio/11231725-261114122008-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Tosta Presunto e Mussarela</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 13,90</span></p>
+                <p class="item__desc">Feito no pão de forma, recheada de requeijão, presunto, mussarela, tomate e orégano.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231731-261114122003.webp" data-nome="Tosta de queijo minas">
+              <img class="item__foto" src="/img/cardapio/11231731-261114122003-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Tosta de queijo minas</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 13,90</span></p>
+                <p class="item__desc">Feito no pão de forma, recheada de requeijão, queijo minas, tomate e orégano.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231688-261114122003.webp" data-nome="Pão de queijo recheado">
+              <img class="item__foto" src="/img/cardapio/11231688-261114122003-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Pão de queijo recheado</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 7,90</span></p>
+                <p class="item__desc">Escolha uma opção de recheio: Peito de peru, Presunto e mussarela ou Requeijão .</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231704-261114121958.webp" data-nome="Torrada com Manteiga">
+              <img class="item__foto" src="/img/cardapio/11231704-261114121958-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torrada com Manteiga</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 5,90</span></p>
+                <p class="item__desc">Torrada estilo americana com Manteiga</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12902125-261205120115.webp" data-nome="Coxinha Camarão">
+              <img class="item__foto" src="/img/cardapio/12902125-261205120115-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Coxinha Camarão</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 9,99</span></p>
+                <p class="item__desc">Camarão com Catupiry</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231713-261205120117.webp" data-nome="Coxinha Costela">
+              <img class="item__foto" src="/img/cardapio/11231713-261205120117-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Coxinha Costela</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 9,99</span></p>
+                <p class="item__desc">Costela desfiada</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231719-261209114906.webp" data-nome="Croissant salgado">
+              <img class="item__foto" src="/img/cardapio/11231719-261209114906-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Croissant salgado</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 14,90</span></p>
+                <p class="item__desc">Opções de recheio salgado: presunto e queijo , peito de peru , requeijão, mussarela</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12727473-261209114908.webp" data-nome="Croissant doce">
+              <img class="item__foto" src="/img/cardapio/12727473-261209114908-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Croissant doce</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 15,90</span></p>
+                <p class="item__desc">Opções de recheio : chocolate, doce de leite, nutella, kinder, ninho. pistache , brigadeiro ,</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231720-261114121954.webp" data-nome="Waffle com requeijão">
+              <img class="item__foto" src="/img/cardapio/11231720-261114121954-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Waffle com requeijão</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 9,90</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11231737-261114121949.webp" data-nome="Torta inteira">
+              <img class="item__foto" src="/img/cardapio/11231737-261114121949-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torta inteira</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 110,00</span></p>
+                <p class="item__desc">Opções de recheio: frango desfiado ou palmito</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11827575-261129115336.webp" data-nome="Pão de queijo no palito">
+              <img class="item__foto" src="/img/cardapio/11827575-261129115336-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Pão de queijo no palito</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 8,90</span></p>
+                <p class="item__desc">Feito na Hora .Leva uns 15 minutinhos pra ficar pronto .... Massa de pão de queijo feita com Parmesão e queijo meia cura.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11598035-261114121944.webp" data-nome="Lanche Natural na baguete">
+              <img class="item__foto" src="/img/cardapio/11598035-261114121944-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Lanche Natural na baguete</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 17,00</span></p>
+                <p class="item__desc">Baguete, frango desfiado, bacon, alface e tomate. (disponivel aos finais de semana)</p>
+                
+                
+              </div>
+            </li>
+        </ul>
+      </div>
+      <div class="cardapio__grupo" id="cat-sobremesas" data-grupo="1">
+        <h3 class="cardapio__grupo-nome"><span>02</span> Sobremesas <small>20 itens</small></h3>
+        <ul class="cardapio__itens">
+            <li class="item" data-foto="/img/cardapio/12858199-261129115517.webp" data-nome="Churros">
+              <img class="item__foto" src="/img/cardapio/12858199-261129115517-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Churros</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 10,00</span></p>
+                <p class="item__desc">Feito na hora. 15 minutinhos pra ficar pronto.. Crocante por fora , macio por dentro. Sabores: Doce de leite,Nutella,Ninho,Kinder,Brigadeiro,Pistache ....</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12767589-261127015233.webp" data-nome="Pastelzinho Belém">
+              <img class="item__foto" src="/img/cardapio/12767589-261127015233-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Pastelzinho Belém</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 10,00</span></p>
+                <p class="item__desc">Feito com uma massa folhada super crocante e um recheio cremoso á base de creme de ovos.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270529-261127015338.webp" data-nome="Brownie com sorvete">
+              <img class="item__foto" src="/img/cardapio/11270529-261127015338-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Brownie com sorvete</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 19,90</span></p>
+                <p class="item__desc">Nosso delicioso Brownie de massa molhada com casquinha crocante servido com sorvete de creme e chocolate ao leite.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12181696-261127015404.webp" data-nome="Brownie Supremo">
+              <img class="item__foto" src="/img/cardapio/12181696-261127015404-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Brownie Supremo</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 21,90</span></p>
+                <p class="item__desc">Brownie com sorvete de creme , com calda ( morango, chocolate , caramelo ) com farofa crocante e chocolate Vó Chica</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11827531-261127015433.webp" data-nome="Brownie cascata">
+              <img class="item__foto" src="/img/cardapio/11827531-261127015433-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Brownie cascata</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 27,90</span></p>
+                <p class="item__desc">Nosso delicioso Brownie feito com cacau 50% com uma bola de sorvete artesanal e uma cascata de chocolate por cima.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270522-261204161115.webp" data-nome="Waffle com Avelã e morango">
+              <img class="item__foto" src="/img/cardapio/11270522-261204161115-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Waffle com Avelã e morango</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 19,90</span></p>
+                <p class="item__desc">Waffle estilo americano coberto com Avelã e morango</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270519-261127015521.webp" data-nome="Waffle com doce de leite">
+              <img class="item__foto" src="/img/cardapio/11270519-261127015521-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Waffle com doce de leite</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 13,90</span></p>
+                <p class="item__desc">Waffle estilo americano com doce de leite e decorado com chocolate ao leite.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270524-261127015539.webp" data-nome="Waffle com sorvete">
+              <img class="item__foto" src="/img/cardapio/11270524-261127015539-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Waffle com sorvete</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 21,90</span></p>
+                <p class="item__desc">Waffle estilo americano coberto com Avelã, morango e sorvete artesanal de creme.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270593-261205120423.webp" data-nome="Fondue morango">
+              <img class="item__foto" src="/img/cardapio/11270593-261205120423-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Fondue morango</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 30,00</span></p>
+                <p class="item__desc">Feito com nosso chocolate ao leite 33% e morangos picados. Curiosidade: Nosso fondue não tem adição de creme de leite, é chocolate puro.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270500-261127015623.webp" data-nome="Gelato Vó Chica">
+              <img class="item__foto" src="/img/cardapio/11270500-261127015623-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Gelato Vó Chica</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 18,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270597-261127015646.webp" data-nome="Petit Gateau Belga">
+              <img class="item__foto" src="/img/cardapio/11270597-261127015646-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Petit Gateau Belga</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,90</span></p>
+                <p class="item__desc">Bolinho de chocolate feito com cacau belga e servido com sorvete de nata artesanal.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270594-261127015752.webp" data-nome="Fondue Uva">
+              <img class="item__foto" src="/img/cardapio/11270594-261127015752-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Fondue Uva</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 30,00</span></p>
+                <p class="item__desc">Feito com nosso chocolate ao leite 33% e uva pérola (sem sementes). Curiosidade: Nosso fondue não tem adição de creme de leite, é chocolate puro.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12666064-261127015812.webp" data-nome="Fondue de chocolate ao leite com kinder">
+              <img class="item__foto" src="/img/cardapio/12666064-261127015812-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Fondue de chocolate ao leite com kinder</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 35,00</span></p>
+                <p class="item__desc">Morango, Uva e Banana picados com chocolate ao leite puro e creme de Kinder Bueno. Curiosidade: Todo ano fazemos uma sobremesa nova para a festa da cidade e esse ano o Kinder nos surpreendeu muito com o sucesso entre os nossos clientes.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270859-261127015826.webp" data-nome="Torta frutas vermelhas">
+              <img class="item__foto" src="/img/cardapio/11270859-261127015826-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torta frutas vermelhas</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                <p class="item__desc">Torta feita com farofa de bolacha e creme branco de iogurte coberta com geleia caseira de frutas vermelhas. Curiosidade: Nossa geleia é feita com frutinhas direto da roça.</p>
+                
+                <p class="item__etiqueta">Consulte a disponibilidade</p>
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270860-261127015840.webp" data-nome="Torta Pistache">
+              <img class="item__foto" src="/img/cardapio/11270860-261127015840-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torta Pistache</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                <p class="item__desc">Torta feita com farofa de bolacha e creme branco de iogurte e pistache, coberta com creme de pistache. Curiosidade: Torramos e fazemos nossa própria pasta de Pistache. Dica: Fica ainda melhor com chocolate ao leite derretido.</p>
+                
+                <p class="item__etiqueta">Consulte a disponibilidade</p>
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270863-261127015918.webp" data-nome="Torta Frutas Vermelhas (inteira)">
+              <img class="item__foto" src="/img/cardapio/11270863-261127015918-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torta Frutas Vermelhas (inteira)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 150,00</span></p>
+                
+                
+                <p class="item__etiqueta">Sob encomenda</p>
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11270864-261127015941.webp" data-nome="Torta Pistache (inteira)">
+              <img class="item__foto" src="/img/cardapio/11270864-261127015941-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Torta Pistache (inteira)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 160,00</span></p>
+                
+                
+                <p class="item__etiqueta">Sob encomenda</p>
+              </div>
+            </li>
+            <li class="item" data-nome="Coxinha de brigadeiro com morango">
+              <span class="item__foto item__foto--vazia" aria-hidden="true"></span>
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Coxinha de brigadeiro com morango</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 10,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11286110-260915104712.webp" data-nome="Petit Gateau Doce de leite">
+              <img class="item__foto" src="/img/cardapio/11286110-260915104712-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Petit Gateau Doce de leite</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 24,90</span></p>
+                <p class="item__desc">Bolinho feito com doce de leite e servido com sorvete artesanal de nata.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12036005-260915104713.webp" data-nome="Virado de Banana">
+              <img class="item__foto" src="/img/cardapio/12036005-260915104713-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Virado de Banana</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 19,90</span></p>
+                <p class="item__desc">Banana caramelizada, queijo minas e farinha de milho. Uma receita genuina da Vó Chica que chega a terceira geração. Teor alto de afetividade e doçura</p>
+                
+                
+              </div>
+            </li>
+        </ul>
+      </div>
+      <div class="cardapio__grupo" id="cat-presentes" data-grupo="2">
+        <h3 class="cardapio__grupo-nome"><span>03</span> Presentes <small>51 itens</small></h3>
+        <ul class="cardapio__itens">
+            <li class="item" data-foto="/img/cardapio/11396856-261106145236.webp" data-nome="Tablete personalizado de chocolate ao leite 7gr">
+              <img class="item__foto" src="/img/cardapio/11396856-261106145236-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Tablete personalizado de chocolate ao leite 7gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 2,50</span></p>
+                <p class="item__desc">Quer agradar seus clientes? Personalize com a sua logo para sua empresa ou comércio. Solicite orçamento.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396857-241205162523.webp" data-nome="Tablete personalizado de chocolate ao leite 12gr">
+              <img class="item__foto" src="/img/cardapio/11396857-241205162523-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Tablete personalizado de chocolate ao leite 12gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 3,50</span></p>
+                <p class="item__desc">Quer agradar seus clientes? Personalize com a sua logo para sua empresa ou comércio. Solicite orçamento.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396860-260414142353.webp" data-nome="Mini trufas">
+              <img class="item__foto" src="/img/cardapio/11396860-260414142353-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Mini trufas</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 3,50</span></p>
+                <p class="item__desc">Opções de recheio: ao leite, chocomaltine, maracujá, frutas vermelhas, coco, doce de leite, pistache, morango, brigadeiro, whisky, amarula, cappuccino, menta, limão, caramelo salgado, nutella, ninho, amarena, coco queimado, branco com nutella, branco com brigadeiro, passas ao run. Consulte os sabores disponíveis!</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396864-260414144652.webp" data-nome="Trufa na caixinha">
+              <img class="item__foto" src="/img/cardapio/11396864-260414144652-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Trufa na caixinha</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 6,00</span></p>
+                <p class="item__desc">Opções de recheio: tradicional (ao leite), maracujá, chocomaltine, puro cacau, coco, e brigadeiro gourmet.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396870-260414142422.webp" data-nome="Alfajor coberto de chocolate ao leite">
+              <img class="item__foto" src="/img/cardapio/11396870-260414142422-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Alfajor coberto de chocolate ao leite</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 9,50</span></p>
+                <p class="item__desc">Biscoite recheado com doce de leite e coberto com chocolate ao leite puro.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396872-260414142433.webp" data-nome="Alfajor coberto de chocolate branco">
+              <img class="item__foto" src="/img/cardapio/11396872-260414142433-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Alfajor coberto de chocolate branco</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 9,50</span></p>
+                <p class="item__desc">Biscoite recheado com doce de leite e coberto com chocolate branco puro.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396874-260910122134.webp" data-nome="Cone trufado">
+              <img class="item__foto" src="/img/cardapio/11396874-260910122134-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Cone trufado</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 15,00</span></p>
+                <p class="item__desc">Cone crocante banhado com chocolate puro por fora e por dentro. Opções de recheio: brigadeiro belga, ninho, pistache, chocomaltine, coco queimado.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396876-250919145751.webp" data-nome="Pirulito de chocolate ao leite">
+              <img class="item__foto" src="/img/cardapio/11396876-250919145751-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Pirulito de chocolate ao leite</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">a partir de R$ 6,50</span></p>
+                <p class="item__desc">Pirulito de chocolate ao leite, o queridinho das crianças.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396877-260910122150.webp" data-nome="Pirulito de chocolate branco">
+              <img class="item__foto" src="/img/cardapio/11396877-260910122150-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Pirulito de chocolate branco</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 9,00</span></p>
+                <p class="item__desc">Pirulito de chocolate branco.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396878-260414142608.webp" data-nome="Palito Nuts">
+              <img class="item__foto" src="/img/cardapio/11396878-260414142608-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Palito Nuts</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 7,90</span></p>
+                <p class="item__desc">Palito de chocolate ao leite com mix de amêndoas e castanhas.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396879-260414142705.webp" data-nome="Barrinha ao leite 40gr">
+              <img class="item__foto" src="/img/cardapio/11396879-260414142705-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha ao leite 40gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 8,00</span></p>
+                <p class="item__desc">Opções: ao leite, crocante crispy de arroz, crocante doce de leite, crocante castanha de caju e coco.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396880-260414142728.webp" data-nome="Barrinha ao leite 80gr">
+              <img class="item__foto" src="/img/cardapio/11396880-260414142728-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha ao leite 80gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 16,00</span></p>
+                <p class="item__desc">Opções: ao leite, crocante crispy de arroz, crocante doce de leite, crocante castanha de caju e coco.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396883-260414142741.webp" data-nome="Barrinha de chocolate branco 40gr">
+              <img class="item__foto" src="/img/cardapio/11396883-260414142741-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha de chocolate branco 40gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 9,00</span></p>
+                <p class="item__desc">Opções: branco, damasco, frutas vermelhas, coco queimado, uva passa.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396888-260414142753.webp" data-nome="Barrinha de chocolate branco 80gr">
+              <img class="item__foto" src="/img/cardapio/11396888-260414142753-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha de chocolate branco 80gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 18,00</span></p>
+                <p class="item__desc">Opções: branco, damasco, frutas vermelhas, coco queimado, uva passa.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396890-260414142809.webp" data-nome="Barrinha de chocolate amargo 53% 40gr">
+              <img class="item__foto" src="/img/cardapio/11396890-260414142809-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha de chocolate amargo 53% 40gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 10,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396892-260414142822.webp" data-nome="Barrinha de chocolate amargo 53% 80gr">
+              <img class="item__foto" src="/img/cardapio/11396892-260414142822-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha de chocolate amargo 53% 80gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396897-260414142845.webp" data-nome="Barrinha diet 40gr">
+              <img class="item__foto" src="/img/cardapio/11396897-260414142845-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha diet 40gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 14,00</span></p>
+                <p class="item__desc">Chocolate ao leite sem açúcar.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396899-260414142912.webp" data-nome="Barrinha zero lactose 40gr">
+              <img class="item__foto" src="/img/cardapio/11396899-260414142912-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha zero lactose 40gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 14,00</span></p>
+                <p class="item__desc">Chocolate ao leite feito com leite de coco.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396909-260414142919.webp" data-nome="Dino pop it de chocolate ao leite">
+              <img class="item__foto" src="/img/cardapio/11396909-260414142919-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Dino pop it de chocolate ao leite</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 24,00</span></p>
+                <p class="item__desc">Chocolate ao leite em formato de dinossauro e decorado com confetes coloridos.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396912-250919145904.webp" data-nome="Dino pop it de chocolate branco">
+              <img class="item__foto" src="/img/cardapio/11396912-250919145904-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Dino pop it de chocolate branco</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 26,00</span></p>
+                <p class="item__desc">Chocolate branco em formato de dinossauro e decorado com confetes coloridos.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396913-241206013309.webp" data-nome="Controle chocolate ao leite 80gr">
+              <img class="item__foto" src="/img/cardapio/11396913-241206013309-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Controle chocolate ao leite 80gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                <p class="item__desc">Chocolate ao leite em formato de controle.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396914-260910122233.webp" data-nome="Controle de chocolate ao leite 40gr">
+              <img class="item__foto" src="/img/cardapio/11396914-260910122233-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Controle de chocolate ao leite 40gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 10,00</span></p>
+                <p class="item__desc">Chocolate ao leite em formato de controle.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396924-260414143138.webp" data-nome="Barra trufada">
+              <img class="item__foto" src="/img/cardapio/11396924-260414143138-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barra trufada</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 45,00</span></p>
+                <p class="item__desc">Opções de recheio: maracujá, brigadeiro, ao leite e chocomaltine.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396929-260414143151.webp" data-nome="Petit Waffer">
+              <img class="item__foto" src="/img/cardapio/11396929-260414143151-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Petit Waffer</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                <p class="item__desc">Canudo de baunilha banhado no chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396935-260414143526.webp" data-nome="Língua de gato chocolate amargo 53%">
+              <img class="item__foto" src="/img/cardapio/11396935-260414143526-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Língua de gato chocolate amargo 53%</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 45,00</span></p>
+                <p class="item__desc">Chocolate ao leite 53% em formato de língua de gato</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396936-260414143516.webp" data-nome="Língua de gato chocolate branco">
+              <img class="item__foto" src="/img/cardapio/11396936-260414143516-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Língua de gato chocolate branco</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 45,00</span></p>
+                <p class="item__desc">Chocolate branco em formato de língua de gato</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396939-260414143537.webp" data-nome="Língua de gato duo (chocolate ao leite e chocolate branco)">
+              <img class="item__foto" src="/img/cardapio/11396939-260414143537-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Língua de gato duo (chocolate ao leite e chocolate branco)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 45,00</span></p>
+                <p class="item__desc">Chocolate ao leite e chocolate branco em formato de língua de gato</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396941-260910122416.webp" data-nome="Língua de gato de chocolate ao leite">
+              <img class="item__foto" src="/img/cardapio/11396941-260910122416-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Língua de gato de chocolate ao leite</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 42,00</span></p>
+                <p class="item__desc">Chocolate ao leite em formato de língua de gato</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397358-260910123739.webp" data-nome="Caixa com bombons sortidos">
+              <img class="item__foto" src="/img/cardapio/11397358-260910123739-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa com bombons sortidos</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 48,00</span></p>
+                <p class="item__desc">Bombons de chocolate ao leite recheados com nutella ou leite ninho.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397360-260414143757.webp" data-nome="Caixa coração trufado (15 unidades)">
+              <img class="item__foto" src="/img/cardapio/11397360-260414143757-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa coração trufado (15 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 42,00</span></p>
+                <p class="item__desc">Chocolate ao leite trufado de chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397361-260414143814.webp" data-nome="Caixa coração trufado (6 unidades)">
+              <img class="item__foto" src="/img/cardapio/11397361-260414143814-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa coração trufado (6 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,00</span></p>
+                <p class="item__desc">Chocolate ao leite trufado de chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397362-260910122510.webp" data-nome="Preparo para chocolate quente 210gr">
+              <img class="item__foto" src="/img/cardapio/11397362-260910122510-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Preparo para chocolate quente 210gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 27,00</span></p>
+                <p class="item__desc">Leve para casa: fácil de preparar e super saboroso, nosso chocolate quente cremoso rende até 10 xícaras.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397366-260414143951.webp" data-nome="Bombons alto relevo (16 unidades)">
+              <img class="item__foto" src="/img/cardapio/11397366-260414143951-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Bombons alto relevo (16 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 45,00</span></p>
+                <p class="item__desc">Bombons de chocolate ao leite com Crocante ,Amendoim , Flocos</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397367-260414144135.webp" data-nome="Bombons alto relevo (9 unidades)">
+              <img class="item__foto" src="/img/cardapio/11397367-260414144135-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Bombons alto relevo (9 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 39,00</span></p>
+                <p class="item__desc">Bombons de chocolate ao leite com Crocante ,Amendoim , Flocos</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397369-260910122829.webp" data-nome="Bombons alto relevo (6 unidades)">
+              <img class="item__foto" src="/img/cardapio/11397369-260910122829-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Bombons alto relevo (6 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 27,00</span></p>
+                <p class="item__desc">Bombons de chocolate ao leite com Crocante ,Amendoim , Flocos</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397371-250507204239.webp" data-nome="Barra frases 50 gr">
+              <img class="item__foto" src="/img/cardapio/11397371-250507204239-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barra frases 50 gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                <p class="item__desc">Chocolate ao leite com detalhes de chocolate branco</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397377-260414144234.webp" data-nome="Caixa bombons sortidos">
+              <img class="item__foto" src="/img/cardapio/11397377-260414144234-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa bombons sortidos</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,00</span></p>
+                <p class="item__desc">Bombons trufados sortidos</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397378-250315181540.webp" data-nome="Caneca com chocolate sortidos">
+              <img class="item__foto" src="/img/cardapio/11397378-250315181540-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caneca com chocolate sortidos</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 59,90</span></p>
+                <p class="item__desc">Caneca de porcelana acompanha chocolates variados</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397379-250507204259.webp" data-nome="Caixa licor">
+              <img class="item__foto" src="/img/cardapio/11397379-250507204259-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa licor</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 42,00</span></p>
+                <p class="item__desc">Copinhos de chocolate ao leite acompanhado de um delicioso licor artesanal</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397382-260915144336.webp" data-nome="Chock’s">
+              <img class="item__foto" src="/img/cardapio/11397382-260915144336-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chock’s</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                <p class="item__desc">Cereais maltados, crispy de arroz e avelã coberto de chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397383-260915144403.webp" data-nome="Chipoca">
+              <img class="item__foto" src="/img/cardapio/11397383-260915144403-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chipoca</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                <p class="item__desc">Pipoca doce coberta com chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397384-260414144603.webp" data-nome="Chipoca 250gr">
+              <img class="item__foto" src="/img/cardapio/11397384-260414144603-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chipoca 250gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 60,00</span></p>
+                <p class="item__desc">Pipoca doce coberta com chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397385-241130195947.webp" data-nome="Vinho + chocolates">
+              <img class="item__foto" src="/img/cardapio/11397385-241130195947-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Vinho + chocolates</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 120,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397386-241130200654.webp" data-nome="Taça de vidro">
+              <img class="item__foto" src="/img/cardapio/11397386-241130200654-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Taça de vidro</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397388-241130200704.webp" data-nome="Panelinha fondue">
+              <img class="item__foto" src="/img/cardapio/11397388-241130200704-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Panelinha fondue</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 50,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-nome="Bombons Nuts">
+              <span class="item__foto item__foto--vazia" aria-hidden="true"></span>
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Bombons Nuts</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 40,00</span></p>
+                <p class="item__desc">Chocolates e Castanhas: Castanha de caju, Castanha do Para,Nozes, Avelã, Amêndoas</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11397390-241130200719.webp" data-nome="Coador café">
+              <img class="item__foto" src="/img/cardapio/11397390-241130200719-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Coador café</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12858200-260915105619.webp" data-nome="Canecas">
+              <img class="item__foto" src="/img/cardapio/12858200-260915105619-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Canecas</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11418912-250507204427.webp" data-nome="Canudo waffer">
+              <img class="item__foto" src="/img/cardapio/11418912-250507204427-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Canudo waffer</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 20,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12858203-260915105818.webp" data-nome="Galinha com ovos">
+              <img class="item__foto" src="/img/cardapio/12858203-260915105818-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Galinha com ovos</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 120,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12858800-260915170913.webp" data-nome="Barrinha especial">
+              <img class="item__foto" src="/img/cardapio/12858800-260915170913-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Barrinha especial</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 10,00</span></p>
+                
+                
+                
+              </div>
+            </li>
+        </ul>
+      </div>
+      <div class="cardapio__grupo" id="cat-cestas" data-grupo="3">
+        <h3 class="cardapio__grupo-nome"><span>04</span> Cestas <small>5 itens</small></h3>
+        <ul class="cardapio__itens">
+            <li class="item" data-nome="Cesta Natal M">
+              <span class="item__foto item__foto--vazia" aria-hidden="true"></span>
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Cesta Natal M</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 140,00</span></p>
+                <p class="item__desc">Acompanha: 1 caixa cervo, 1 caixa Natal com bombons trufado, alfajores, mini trufas, pirulitos, petit waffer.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11415658-260701165240.webp" data-nome="Cesta M Vó Chica">
+              <img class="item__foto" src="/img/cardapio/11415658-260701165240-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Cesta M Vó Chica</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 180,00</span></p>
+                <p class="item__desc">Acompanha . 1 Caixa lingua de gato ao leite , 1 Kit trufas na caixa 2 UN , 1 Barra ao leite 80g , 1 Barra ao leite 40g , 1 Petit waffer , 2 Alfajor, 4 Mini trufas , 1 Plaquinhas frases .</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11415661-260701165210.webp" data-nome="Cesta Vó Chica G">
+              <img class="item__foto" src="/img/cardapio/11415661-260701165210-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Cesta Vó Chica G</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 240,00</span></p>
+                <p class="item__desc">Acompanha . 1 Caixa bombom Sortidos 16 UN , 1 Barra 80g , 1 Barra 40 g branca , 1 Barra ao leite 40g, 2 Alfajor, 1 Petit waffer , 1 Kit trufas 2 UN , 1 Caixa Ato Relevo 6 UN , 5 Mini trufas , 1 Chipoca ,2 Tablete 12g</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11415667-260701165442.webp" data-nome="Caixa Surpresa">
+              <img class="item__foto" src="/img/cardapio/11415667-260701165442-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Surpresa</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 130,00</span></p>
+                <p class="item__desc">Acompanha. 3 Alfajor , 1 Petit Waffer , 2 Barrinha 40 g , 3 Mini trufas , 1 Caixa coração 6 UN , 1 Barra Frases .</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11415669-250919145058.webp" data-nome="Urso de pelúcia">
+              <img class="item__foto" src="/img/cardapio/11415669-250919145058-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Urso de pelúcia</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">a partir de R$ 80,00</span></p>
+                <p class="item__desc">Quer agradar ainda mais? Adicione um ursinho fofinho a sua cesta.</p>
+                <p class="item__desc">Urso M R$ 80,00 · Urso G R$ 100,00</p>
+                
+              </div>
+            </li>
+        </ul>
+      </div>
+      <div class="cardapio__grupo" id="cat-natal" data-grupo="4">
+        <h3 class="cardapio__grupo-nome"><span>05</span> Natal <small>25 itens</small></h3>
+        <ul class="cardapio__itens">
+            <li class="item" data-foto="/img/cardapio/11396515-261121165747.webp" data-nome="Chocotone Tradicional (Ao Leite)">
+              <img class="item__foto" src="/img/cardapio/11396515-261121165747-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Tradicional (Ao Leite)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 99,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheada com uma ganache de chocolate ao leite e coberta com chocolate ao leite 33%. Apresentado em uma caixa de madeira feita exclusivamente para presentear.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396564-261121165808.webp" data-nome="Chocotone Brigadeiro Belga 720gr">
+              <img class="item__foto" src="/img/cardapio/11396564-261121165808-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Brigadeiro Belga 720gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 99,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheada com nosso de brigadeiro belga e coberta com chocolate ao leite 33%. Apresentado em uma caixa de madeira feita exclusivamente para presentear. Curiosidade: Foi o chocotone mais vendido de 2023</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396568-261121165524.webp" data-nome="Chocotone Língua de Gato 720gr">
+              <img class="item__foto" src="/img/cardapio/11396568-261121165524-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Língua de Gato 720gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 99,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheada com um trufado ao leite, coberta com chocolate ao leite 33% e decorado com linguinhas de gato. Apresentado em uma caixa de madeira feita exclusivamente para presentear. Dica: A criançada de 25+ ama esse presente</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396573-261121165847.webp" data-nome="Chocotone Pistache 720gr">
+              <img class="item__foto" src="/img/cardapio/11396573-261121165847-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Pistache 720gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 114,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheado com um irresistível creme de pistache e coberto com chocolate branco. Apresentado em uma caixa de madeira feita exclusivamente para presentear.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396727-261121134258.webp" data-nome="Placa Feliz Natal">
+              <img class="item__foto" src="/img/cardapio/11396727-261121134258-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Placa Feliz Natal</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 15,00</span></p>
+                <p class="item__desc">Placa transfer de chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396730-261121165900.webp" data-nome="Papai Noel de Chocolate Ao Leite 70gr">
+              <img class="item__foto" src="/img/cardapio/11396730-261121165900-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Papai Noel de Chocolate Ao Leite 70gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 21,90</span></p>
+                <p class="item__desc">Papai Noel de chocolate ao leite com detalhes em chocolate branco.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396733-261121165919.webp" data-nome="Sino de Chocolate Ao Leite 100gr">
+              <img class="item__foto" src="/img/cardapio/11396733-261121165919-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Sino de Chocolate Ao Leite 100gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 24,90</span></p>
+                <p class="item__desc">Sino de chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396736-261113170916.webp" data-nome="Sino Chocolate Branco 90gr">
+              <img class="item__foto" src="/img/cardapio/11396736-261113170916-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Sino Chocolate Branco 90gr</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 27,00</span></p>
+                <p class="item__desc">Sino de chocolate branco.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396739-261117144557.webp" data-nome="Caixa Merry Christmas">
+              <img class="item__foto" src="/img/cardapio/11396739-261117144557-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Merry Christmas</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,00</span></p>
+                <p class="item__desc">Chocolates variados</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396743-261117144521.webp" data-nome="Caixa Merry Christmas Bombons (6 unidades)">
+              <img class="item__foto" src="/img/cardapio/11396743-261117144521-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Merry Christmas Bombons (6 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,00</span></p>
+                <p class="item__desc">Mini trufas recheada de sabores sortidos.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396744-261121165939.webp" data-nome="Caixa Merry Christmas Bombons (3 unidades)">
+              <img class="item__foto" src="/img/cardapio/11396744-261121165939-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Merry Christmas Bombons (3 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 15,00</span></p>
+                <p class="item__desc">Mini trufas recheadas de sabores diversos</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-nome="Bota Natalina Chocolates Ao Leite">
+              <span class="item__foto item__foto--vazia" aria-hidden="true"></span>
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Bota Natalina Chocolates Ao Leite</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 24,90</span></p>
+                <p class="item__desc">Bota de chocolate ao leite com detalhes em chocolate branco</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396748-261117145128.webp" data-nome="Caixa Natal com Bombons Trufados (6 unidades)">
+              <img class="item__foto" src="/img/cardapio/11396748-261117145128-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Natal com Bombons Trufados (6 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 30,00</span></p>
+                <p class="item__desc">Bombons trufado com ganache de chocolate ao leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11396749-261113170721.webp" data-nome="Caixa Frases (4 unidades)">
+              <img class="item__foto" src="/img/cardapio/11396749-261113170721-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Frases (4 unidades)</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 25,00</span></p>
+                <p class="item__desc">Barrinha de chocolate ao leite decorado com chocolate branco. Ideal para presentear.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/11415928-251212140303.webp" data-nome="Tábua Vó Chica">
+              <img class="item__foto" src="/img/cardapio/11415928-251212140303-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Tábua Vó Chica</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 160,00</span></p>
+                <p class="item__desc">Um kit exclusivo para estar presente nos momentos mais deliciosos com quem você ama, trazendo o Chocolate ao leite Vó Chica 33%, pasta de avelã e avelãs torradas. Também acompanha uma tábua de bambu e um mini cutelo.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368843-251212154125.webp" data-nome="Caixa Merry Christmas">
+              <img class="item__foto" src="/img/cardapio/12368843-251212154125-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Merry Christmas</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 27,99</span></p>
+                <p class="item__desc">Mini trufas recheadas de varios sabores sortidos</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368863-261121170031.webp" data-nome="Caixa Natal">
+              <img class="item__foto" src="/img/cardapio/12368863-261121170031-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Caixa Natal</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 68,00</span></p>
+                <p class="item__desc">Bolinhas de natal de chocolate ao leite .</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368869-261121170050.webp" data-nome="Mini Tone">
+              <img class="item__foto" src="/img/cardapio/12368869-261121170050-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Mini Tone</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 16,00</span></p>
+                <p class="item__desc">Mini Chocotone Recheado de Sabor Ao Leite .</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368871-261121170100.webp" data-nome="Boneco De Neve">
+              <img class="item__foto" src="/img/cardapio/12368871-261121170100-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Boneco De Neve</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 21,90</span></p>
+                <p class="item__desc">Chocolate Ao Leite</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368885-251212155511.webp" data-nome="Mini Cesta Infantil Menino">
+              <img class="item__foto" src="/img/cardapio/12368885-251212155511-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Mini Cesta Infantil Menino</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 50,00</span></p>
+                <p class="item__desc">Um Mini Tone , pirulito natal , mini trufas , moedas e biscoito de natal.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368887-251212155519.webp" data-nome="Mini Cesta Natal Menina">
+              <img class="item__foto" src="/img/cardapio/12368887-251212155519-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Mini Cesta Natal Menina</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 50,00</span></p>
+                <p class="item__desc">Mini tone , mini trufas , moedas , pirulito natal e biscoito de natal</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368936-261121170117.webp" data-nome="Chocotone Tradicional na caixa">
+              <img class="item__foto" src="/img/cardapio/12368936-261121170117-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Tradicional na caixa</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 114,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheada com uma ganache de chocolate ao leite e coberta com chocolate ao leite 33%. Apresentado em uma caixa de madeira feita exclusivamente para presentear.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368944-261121170132.webp" data-nome="Chocotone Pistache na caixa">
+              <img class="item__foto" src="/img/cardapio/12368944-261121170132-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Pistache na caixa</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 129,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheado com um irresistível creme de pistache e coberto com chocolate ao leite. Apresentado em uma caixa de madeira feita exclusivamente para presentear.</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368945-261121170143.webp" data-nome="Chocotone Lingua De Gato na caixa">
+              <img class="item__foto" src="/img/cardapio/12368945-261121170143-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Lingua De Gato na caixa</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 114,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheada com um trufado ao leite, coberta com chocolate ao leite 33% e decorado com linguinhas de gato. Apresentado em uma caixa de madeira feita exclusivamente para presentear. Dica: A criançada de 25+ ama esse presente</p>
+                
+                
+              </div>
+            </li>
+            <li class="item" data-foto="/img/cardapio/12368948-261121170153.webp" data-nome="Chocotone Brigadeiro Belga na caixa">
+              <img class="item__foto" src="/img/cardapio/12368948-261121170153-p.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="item__texto">
+                <p class="item__linha"><span class="item__nome">Chocotone Brigadeiro Belga na caixa</span><span class="item__pontos" aria-hidden="true"></span><span class="item__preco">R$ 114,90</span></p>
+                <p class="item__desc">Deliciosa massa fofinha com gotas de chocolate recheada com nosso de brigadeiro belga e coberta com chocolate ao leite 33%. Apresentado em uma caixa de madeira feita exclusivamente para presentear. Curiosidade: Foi o chocotone mais vendido de 2023</p>
+                
+                
+              </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+    </div>
+
+    <div class="cardapio__pe">
+      <p class="cardapio__adicionais"><strong>Adicionais:</strong> Aveia R$ 2,00 · Chantilly R$ 3,00 · Doce de leite R$ 3,00 · Nutella R$ 3,00 · Calda de chocolate ao leite R$ 4,00 · Requeijão R$ 3,00.</p>
+      <div class="cardapio__info">
+        <div>
+          <p class="cardapio__info-rotulo">(Endereço)</p>
+          <p>Rua João Carvalho, 320 · Centro<br />Loja de Fábrica · Toledo, MG</p>
+          <a class="cardapio__link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Jo%C3%A3o%20Carvalho%2C%20320%2C%20Toledo%20-%20MG" target="_blank" rel="noopener noreferrer">Ver no mapa</a>
+        </div>
+        <div>
+          <p class="cardapio__info-rotulo">(Horário)</p>
+          <p class="cardapio__status" data-status><span class="cardapio__status-ponto"></span><span data-status-texto>Horário da loja</span></p>
+          <table class="cardapio__semana">
+            <tr data-dia="1"><th scope="row">Segunda</th><td>Fechado</td></tr>
+            <tr data-dia="2"><th scope="row">Terça</th><td>9h às 18h</td></tr>
+            <tr data-dia="3"><th scope="row">Quarta</th><td>9h às 18h</td></tr>
+            <tr data-dia="4"><th scope="row">Quinta</th><td>9h às 18h</td></tr>
+            <tr data-dia="5"><th scope="row">Sexta</th><td>9h às 18h</td></tr>
+            <tr data-dia="6"><th scope="row">Sábado</th><td>9h às 18h</td></tr>
+            <tr data-dia="0"><th scope="row">Domingo</th><td>9h às 12h</td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="cardapio__info-rotulo">(Pedidos)</p>
+          <p>Retirada e delivery pelo cardápio online, ou pelo WhatsApp (35) 99925-8433.</p>
+          <div class="cardapio__botoes">
+            <a class="pilula pilula--tinta" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Pedir delivery</a>
+            <a class="pilula pilula--contorno-tinta" href="https://wa.me/5535999258433" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- cardapio:fim -->
   </main>
 
   <!-- ===== Rodapé ===== -->
@@ -202,9 +1393,12 @@
       <img src="/img/logo-creme.webp" width="640" height="475" alt="Vó Chica Chocolates" loading="lazy" />
     </div>
     <p class="rodape__frase">Loja de chocolates e cafeteria em Toledo, MG.</p>
+    <address class="rodape__endereco">Rua João Carvalho, 320 · Centro · Toledo, MG<br />Terça a sábado, 9h às 18h · domingo, 9h às 12h</address>
     <ul class="rodape__links">
       <li><button type="button" data-abre-vitrine>Loja</button></li>
-      <li><a href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Cardápio e delivery</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Delivery</a></li>
+      <li><a href="https://wa.me/5535999258433" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
       <li><a href="https://www.instagram.com/vochicachocolates/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
     </ul>
     <p class="rodape__nota mono">© 2026 Vó Chica Chocolates</p>

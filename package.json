@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "cenas": "node scripts/cenas.mjs",
-    "quadros": "node scripts/quadros.mjs"
+    "quadros": "node scripts/quadros.mjs",
+    "cardapio": "node scripts/cardapio.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
@@ -17,6 +18,7 @@
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "@fontsource/geist-mono": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "sharp": "^0.35.6",

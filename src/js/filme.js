@@ -26,6 +26,8 @@ export function criaFilme({ secao, reduzido }) {
   const titulos = [...secao.querySelectorAll('[data-ajusta]')];
   const veuLados = { esquerda: secao.querySelector('.filme__veu--esquerda'), direita: secao.querySelector('.filme__veu--direita') };
   const rodape = [...document.querySelectorAll('.rodape, .vl-tech-credit-bar')];
+  // o que vem depois do filme: o cardápio (sobe em cúpula durante uma tela extra da galeria) ou o rodapé
+  const depois = document.getElementById('cardapio');
 
   const N = CAPITULOS.length;
   const cenas = cenasEl.map((el) => ({
@@ -328,9 +330,14 @@ export function criaFilme({ secao, reduzido }) {
     inicioCap[N] = acc;
     // o rodapé sobe por cima da galeria: começa a entrar quando o filme acaba
     // e a página termina com ele inteiro no pé, a galeria ainda presa por trás
-    const alturaRodape = rodape.reduce((s, el) => s + el.offsetHeight, 0);
-    if (rodape[0]) rodape[0].style.marginTop = `${-Math.round(alturaRodape)}px`;
-    secao.style.height = `${Math.round(acc + telaH + alturaRodape)}px`;
+    if (depois) {
+      depois.style.marginTop = `${-Math.round(telaH)}px`;
+      secao.style.height = `${Math.round(acc + 2 * telaH)}px`;
+    } else {
+      const alturaRodape = rodape.reduce((s, el) => s + el.offsetHeight, 0);
+      if (rodape[0]) rodape[0].style.marginTop = `${-Math.round(alturaRodape)}px`;
+      secao.style.height = `${Math.round(acc + telaH + alturaRodape)}px`;
+    }
     topoSecao = secao.offsetTop;
 
     // âncoras: no ponto em que a frase da cena já está no ar

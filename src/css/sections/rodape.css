@@ -1,4 +1,9 @@
-/* Rodapé: sobe por cima da galeria do fecho */
+/* Rodapé: vem depois do cardápio */
+.rodape__endereco {
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--cor-cinza, rgb(243 235 226 / 0.6));
+}
 .rodape {
   position: relative;
   z-index: var(--z-rodape);

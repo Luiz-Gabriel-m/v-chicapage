@@ -33,6 +33,7 @@ Landing page da **Vó Chica Chocolates** (loja de chocolates e cafeteria em Tole
 - `npm run dev` (porta 5360) · `npm run build` → `dist/` · deploy na Vercel (`vercel.json` com CSP e cabeçalhos).
 - `npm run cenas` repinta as 9 pinturas provisórias (`scripts/cenas.mjs` → `public/cenas/`, lento: ~2 min por cena).
 - `node scripts/produtos.mjs` repinta os 4 produtos da vitrine; `node scripts/logo.mjs` refaz o logo creme a partir de `assets/logo.jpg`.
+- `npm run cardapio` puxa o cardápio inteiro do Goomer (API pública do cardápio web), baixa as fotos em WebP para `public/img/cardapio/` e reescreve o HTML entre `<!-- cardapio:inicio -->` e `<!-- cardapio:fim -->` no `index.html`. Rode de novo quando o cardápio mudar. Categorias, nomes curtos e o que fica de fora (itens "avulso", Páscoa) em `CATEGORIAS`/`IGNORAR_*` no script.
 - `npm run quadros` transforma os clipes reais (`arquivos/filme/c1.mp4`…`c9.mp4`) em quadros e liga o modo quadros (`src/js/manifesto.js`). Receitas dos clipes em `arquivos/receitas/`.
 
 ## Arquitetura
@@ -46,6 +47,8 @@ src/js/cenas.js               ROTEIRO: capítulos, telas de rolagem, câmera (re
 src/js/filme.js               motor: canvas preso, rolagem → t, perseguição com teto, textos por marco, âncoras, legendas
 src/js/core/rolagem.js        Lenis + freio (folga máx. 0,3 tela ≈ 1,8 tela/s), .is-scrolling, irPara com véu
 src/js/core/barra.js          barra de rolagem própria arrastável
+src/js/cardapio.js            cardápio: cúpula sobre o fim do filme, nav em tinta, categoria/foto em foco, horário ao vivo
+src/css/sections/cardapio.css identidade do cardápio (papel creme, Playfair itálico, foto redonda com anel; celular em uma coluna)
 src/js/vitrine.js, menu.js    diálogo com foco preso / menu do celular
 ```
 
@@ -54,10 +57,10 @@ src/js/vitrine.js, menu.js    diálogo com foco preso / menu do celular
 2. Texto por marco (`data-de`/`data-ate` em fração do capítulo, na `.cena`): entra e sai por classe, nunca preso ao scrub. Sem `filter: blur` animado.
 3. Cada frase mora no vazio do quadro; o véu da cena (`veu` em `cenas.js`: topo, pe, esquerda, direita) só liga com a frase no ar.
 4. Medidas só no resize (`filme.mede`); no scroll, só `transform`/`opacity`/classes em nós-folha com dirty-check. O laço rAF dorme quando nada anda.
-5. O rodapé sobe por cima da galeria: `margin-top` negativo igual à altura dele, medida no resize.
+5. O cardápio sobe por cima da galeria do fecho em cúpula: o filme ganha uma tela extra no fim e o cardápio tem `margin-top` de −1 tela, medido no resize. O rodapé vem depois do cardápio.
 6. Emendas que precisam bater: o fim do capítulo 0 (moldura da galeria) = a pintura do capítulo 1 inteira; o fim do capítulo 7 (cafeteria inteira) = a moldura do fecho. Os números das molduras estão em `QUADROS` (iguais em `scripts/cenas.mjs` e `src/js/cenas.js`).
 
 ## O que ainda é provisório
 - As 9 pinturas do filme e as 4 imagens dos produtos (pintadas por código). Trocar pelos clipes/fotos reais.
-- Endereço completo, horário, WhatsApp e domínio: não informados. Os botões levam ao cardápio/delivery do Goomer e ao Instagram.
-- Preços da vitrine conferidos no cardápio Goomer em 09/12/2026; confirme antes de publicar.
+- Endereço, horário e WhatsApp vêm do Goomer (09/12/2026). Domínio ainda não informado.
+- Preços (vitrine e cardápio) conferidos no Goomer em 09/12/2026; rode `npm run cardapio` antes de publicar.
