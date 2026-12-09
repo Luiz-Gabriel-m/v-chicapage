@@ -1,0 +1,84 @@
+/* Tokens da Vó Chica: a cor vem do filme, o site em volta é escuro como cacau. */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/inter-tight.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* fundo e parede */
+  --cor-fundo: #0d0806;
+  --cor-parede: #170e09;
+
+  /* creme e suas opacidades */
+  --cor-creme: #f3ebe2;
+  --cor-texto: rgb(243 235 226 / 0.88);
+  --cor-apoio: rgb(243 235 226 / 0.64);
+  --cor-fraco: rgb(243 235 226 / 0.36);
+  --cor-linha: rgb(243 235 226 / 0.1);
+
+  /* acento caramelo: só nos itálicos das frases e no botão cheio */
+  --cor-acento: #e8c39a;
+  --cor-acento-claro: #f4dcbf;
+  --cor-tinta: #1d0f08;
+
+  /* tipo */
+  --fonte-serifa: 'Instrument Serif', 'Times New Roman', serif;
+  --fonte-texto: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --t-frase: clamp(2.6rem, 5.2vw, 5.4rem);
+  --t-frase-grande: clamp(3rem, 6.6vw, 7rem);
+  --t-apoio: clamp(0.98rem, 1.12vw, 1.12rem);
+  --t-mono: 0.72rem;
+
+  /* espaço */
+  --margem: clamp(1.25rem, 3.2vw, 3rem);
+  --nav-altura: 4.5rem;
+
+  /* movimento */
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-suave: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-texto: 0.9s;
+
+  --z-filme: 1;
+  --z-textos: 2;
+  --z-rodape: 3;
+  --z-nav: 20;
+  --z-menu: 19;
+  --z-vitrine: 40;
+  --z-veu: 50;
+  --z-barra: 60;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-altura: 3.75rem;
+    --t-frase: clamp(2.3rem, 10.4vw, 3.2rem);
+    --t-frase-grande: clamp(2.3rem, 10.4vw, 3.2rem);
+    --t-apoio: 0.95rem;
+  }
+}

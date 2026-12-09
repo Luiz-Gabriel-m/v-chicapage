@@ -1,0 +1,54 @@
+/* Rodapé: sobe por cima da galeria do fecho */
+.rodape {
+  position: relative;
+  z-index: var(--z-rodape);
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  padding: clamp(3.5rem, 9vh, 6rem) var(--margem) 2.5rem;
+  text-align: center;
+  background: var(--cor-fundo);
+  border-top: 1px solid var(--cor-linha);
+}
+.rodape__marca img {
+  width: clamp(180px, 22vw, 260px);
+  height: auto;
+}
+.rodape__frase {
+  max-width: 36rem;
+  font-family: var(--fonte-serifa);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--cor-creme);
+}
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.8rem;
+}
+.rodape__links a,
+.rodape__links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.92rem;
+  color: var(--cor-texto);
+  transition: color 0.3s ease;
+}
+@media (hover: hover) {
+  .rodape__links a:hover,
+  .rodape__links button:hover {
+    color: var(--cor-acento);
+  }
+}
+.rodape__nota {
+  color: var(--cor-fraco);
+}
+
+.vl-tech-credit-bar {
+  position: relative;
+  z-index: var(--z-rodape);
+  background: var(--cor-fundo) !important;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+}

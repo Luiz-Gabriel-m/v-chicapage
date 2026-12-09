@@ -1,0 +1,8 @@
+.agents/
+.git/
+/arquivos/
+/assets/
+padrao-criacao/
+AGENTS.md
+README.md
+*.zip

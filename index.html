@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vó Chica Chocolates · Chocolates e cafeteria em Toledo, MG</title>
+  <meta name="description" content="Chocolates e cafeteria em Toledo, MG. Trufas, bombons, língua de gato, cestas de presente, cappuccino, pão de queijo e receitas da Vó Chica." />
+  <meta name="theme-color" content="#0d0806" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vó Chica Chocolates" />
+  <meta property="og:title" content="Vó Chica Chocolates · Chocolates e cafeteria em Toledo, MG" />
+  <meta property="og:description" content="Do cacau à xícara: chocolates, presentes e uma cafeteria com receitas da Vó." />
+  <meta property="og:image" content="/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Vó Chica Chocolates",
+    "description": "Loja de chocolates e cafeteria em Toledo, MG.",
+    "image": "/og.jpg",
+    "servesCuisine": ["Chocolates", "Café", "Doces"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Toledo", "addressRegion": "MG", "addressCountry": "BR" },
+    "hasMenu": "https://v-chica-chocolates.goomer.app/",
+    "sameAs": ["https://www.instagram.com/vochicachocolates/"]
+  }
+  </script>
+
+  <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/cenas/00-galeria.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+  <link rel="preload" href="/cenas/00-galeria-retrato.webp" as="image" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+
+  <link rel="stylesheet" href="/src/css/variables.css" />
+  <link rel="stylesheet" href="/src/css/layout.css" />
+  <link rel="stylesheet" href="/src/css/sections/nav.css" />
+  <link rel="stylesheet" href="/src/css/sections/filme.css" />
+  <link rel="stylesheet" href="/src/css/sections/vitrine.css" />
+  <link rel="stylesheet" href="/src/css/sections/rodape.css" />
+  <link rel="stylesheet" href="/src/css/sections/vl-tech-credit-bar.css" />
+  <script src="/boot-flag.js"></script>
+</head>
+<body>
+  <a class="pular" href="#cacau">Pular para o conteúdo</a>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav" id="nav">
+    <nav class="nav__indice" aria-label="Salas">
+      <ol>
+        <li><a href="#inicio" data-sala="0">A casa <span>I</span></a></li>
+        <li><a href="#cacau" data-sala="1">Cacau <span>II</span></a></li>
+        <li><a href="#colheita" data-sala="2">Colheita <span>III</span></a></li>
+        <li><a href="#atelie" data-sala="3">Ateliê <span>IV</span></a></li>
+        <li><a href="#chocolates" data-sala="4">Chocolates <span>V</span></a></li>
+        <li><a href="#cafeteria" data-sala="5">Cafeteria <span>VI</span></a></li>
+        <li><a href="#visite" data-sala="6">Visite <span>VII</span></a></li>
+      </ol>
+    </nav>
+
+    <a class="nav__marca" href="#inicio" data-sala="0" aria-label="Vó Chica Chocolates, início">
+      <img src="/img/marca.png" width="40" height="40" alt="" />
+      <img class="nav__assinatura" src="/img/assinatura.webp" width="420" height="98" alt="Vó Chica" />
+    </a>
+
+    <div class="nav__acoes">
+      <button class="nav__loja" type="button" data-abre-vitrine>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Loja</span>
+      </button>
+      <a class="pilula pilula--contorno so-largo" href="https://www.instagram.com/vochicachocolates/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="pilula pilula--cheia so-largo" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Pedir delivery</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>
+        <span class="nav__menu-fios" aria-hidden="true"><i></i><i></i></span>
+        <span class="nav__menu-rotulo">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Menu do celular ===== -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Salas">
+      <ol class="menu__indice">
+        <li><a href="#inicio" data-sala="0">A casa <span>I</span></a></li>
+        <li><a href="#cacau" data-sala="1">Cacau <span>II</span></a></li>
+        <li><a href="#colheita" data-sala="2">Colheita <span>III</span></a></li>
+        <li><a href="#atelie" data-sala="3">Ateliê <span>IV</span></a></li>
+        <li><a href="#chocolates" data-sala="4">Chocolates <span>V</span></a></li>
+        <li><a href="#cafeteria" data-sala="5">Cafeteria <span>VI</span></a></li>
+        <li><a href="#visite" data-sala="6">Visite <span>VII</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu__pe">
+      <div class="menu__pilulas">
+        <a class="pilula pilula--contorno" href="https://www.instagram.com/vochicachocolates/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="pilula pilula--cheia" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Pedir delivery</a>
+      </div>
+      <p class="mono">@vochicachocolates · Toledo, MG</p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- ===== O filme: a página inteira, presa à rolagem ===== -->
+    <section class="filme" id="filme" aria-label="Do cacau à xícara">
+      <div class="filme__tela">
+        <picture class="filme__poster">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/cenas/00-galeria-retrato.webp" width="1512" height="2688" />
+          <img src="/cenas/00-galeria.webp" alt="" width="2688" height="1512" fetchpriority="high" decoding="async" />
+        </picture>
+        <canvas class="filme__canvas" aria-hidden="true"></canvas>
+        <div class="filme__veu filme__veu--topo" aria-hidden="true"></div>
+        <div class="filme__veu filme__veu--pe" aria-hidden="true"></div>
+        <div class="filme__veu filme__veu--esquerda" aria-hidden="true"></div>
+        <div class="filme__veu filme__veu--direita" aria-hidden="true"></div>
+
+      <div class="filme__textos">
+        <!-- 0 · hero -->
+        <div class="cena cena--hero" data-cap="0" data-de="-1" data-ate="0.03">
+          <p class="legenda mono" data-legenda="0"><span class="ponto"></span>Alegoria do cacaueiro</p>
+          <p class="cena__lado">Chocolates e cafeteria em Toledo, MG, com receitas <em>de vó</em>.</p>
+          <h1 class="titulo-gigante" data-ajusta><span><span class="linha">Todo chocolate </span><span class="linha">tem uma <em>raiz</em></span></span></h1>
+        </div>
+
+        <!-- 1 · o cacaueiro: no céu -->
+        <div class="cena cena--ceu" data-cap="1" data-de="0.1" data-ate="0.82">
+          <h2 class="frase">Começa na <em>árvore</em>.</h2>
+          <p class="apoio">O fruto do cacau nasce direto no tronco, e é dele que vem todo chocolate.</p>
+        </div>
+
+        <!-- 2 · a colheita: no pé, frase à esquerda e apoio à direita -->
+        <div class="cena cena--pe cena--dividida" data-cap="2" data-de="0.12" data-ate="0.82">
+          <h2 class="frase">Aberto <em>à mão</em>.</h2>
+          <p class="apoio">Cada fruto é cortado com cuidado. As sementes saem envoltas numa polpa branca e doce.</p>
+        </div>
+
+        <!-- 3 · a secagem: à direita, no escuro do galpão -->
+        <div class="cena cena--direita" data-cap="3" data-de="0.12" data-ate="0.82">
+          <h2 class="frase">Seco <em>ao sol</em>.</h2>
+          <p class="apoio">Depois de fermentar, as amêndoas secam por dias e ganham o aroma do chocolate.</p>
+        </div>
+
+        <!-- 4 · a torra: no pé -->
+        <div class="cena cena--pe" data-cap="4" data-de="0.12" data-ate="0.82">
+          <h2 class="frase">Torrado <em>devagar</em>.</h2>
+          <p class="apoio">O calor solta o perfume do cacau e separa a casca da amêndoa.</p>
+        </div>
+
+        <!-- 5 · a temperagem: à esquerda da pedra, grande -->
+        <div class="cena cena--esquerda" data-cap="5" data-de="0.12" data-ate="0.82">
+          <h2 class="frase frase--grande">Temperado <em>no ponto</em>.</h2>
+          <p class="apoio">Ao leite 33%, amargo 53% e branco: cada chocolate no seu ponto de brilho.</p>
+        </div>
+
+        <!-- 6 · os chocolates: legenda centrada embaixo -->
+        <div class="cena cena--legenda" data-cap="6" data-de="0.14" data-ate="0.84">
+          <h2 class="frase">Trufas, bombons e <em>língua de gato</em>.</h2>
+          <p class="apoio">Barras, caixas de presente, cestas e o chocotone de Natal, com entrega pelo delivery.</p>
+          <button class="pilula pilula--cheia" type="button" data-abre-vitrine>Ver os chocolates</button>
+        </div>
+
+        <!-- 7 · a cafeteria: no pé -->
+        <div class="cena cena--pe" data-cap="7" data-de="0.1" data-ate="0.8">
+          <h2 class="frase">A mesa fica <em>na cafeteria</em>.</h2>
+          <p class="apoio">Cappuccino com fatia de bolo, pão de queijo, brownie com sorvete e o virado de banana, receita da Vó Chica.</p>
+          <a class="pilula pilula--contorno" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Ver o cardápio</a>
+        </div>
+
+        <!-- 8 · o fecho: a mesma galeria -->
+        <div class="cena cena--hero cena--fecho" data-cap="8" data-de="0.6" data-ate="9">
+          <p class="legenda mono" data-legenda="8"><span class="ponto"></span>A mesa da Vó</p>
+          <div class="cena__lado">
+            <p>Vó cria memórias que o coração não esquece. Venha tomar um café com a gente.</p>
+            <a class="pilula pilula--cheia" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Pedir delivery</a>
+          </div>
+          <h2 class="titulo-gigante" data-ajusta><span><span class="linha">Puxe uma </span><span class="linha"><em>cadeira</em></span></span></h2>
+        </div>
+      </div>
+      </div>
+
+      <!-- âncoras das salas: o JS põe cada uma no ponto da rolagem em que a frase dela aparece -->
+      <div class="ancora" id="inicio" data-ancora="0"></div>
+      <div class="ancora" id="cacau" data-ancora="1" tabindex="-1"></div>
+      <div class="ancora" id="colheita" data-ancora="2"></div>
+      <div class="ancora" id="atelie" data-ancora="3"></div>
+      <div class="ancora" id="torra" data-ancora="4"></div>
+      <div class="ancora" id="ponto" data-ancora="5"></div>
+      <div class="ancora" id="chocolates" data-ancora="6"></div>
+      <div class="ancora" id="cafeteria" data-ancora="7"></div>
+      <div class="ancora" id="visite" data-ancora="8"></div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <div class="rodape__marca">
+      <img src="/img/logo-creme.webp" width="640" height="475" alt="Vó Chica Chocolates" loading="lazy" />
+    </div>
+    <p class="rodape__frase">Loja de chocolates e cafeteria em Toledo, MG.</p>
+    <ul class="rodape__links">
+      <li><button type="button" data-abre-vitrine>Loja</button></li>
+      <li><a href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">Cardápio e delivery</a></li>
+      <li><a href="https://www.instagram.com/vochicachocolates/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+    </ul>
+    <p class="rodape__nota mono">© 2026 Vó Chica Chocolates</p>
+  </footer>
+  <div class="vl-tech-credit-bar">
+    <a
+      href="https://www.instagram.com/vl__tech/"
+      class="vl-tech-credit-link"
+      aria-label="Created by VL Tech"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="vl-tech-credit-label">Created by</span>
+      <svg
+        class="vl-tech-credit-sig"
+        viewBox="0 0 260 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <g class="vl-tech-credit-sig__vl" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 14 C22 28 28 45 34 48 C41 44 55 20 68 8 C63 24 54 44 52 48 C60 47 72 43 82 39" />
+        </g>
+        <g class="vl-tech-credit-sig__tech" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M94 18 C112 14 134 11 152 11 M119 14 C115 28 111 41 109 48" />
+          <path d="M123 37 C132 37 141 32 140 28 C138 24 128 29 126 37 C125 44 133 46 143 42 C149 40 156 32 162 29 C155 29 148 35 149 41 C150 46 160 45 170 36 C176 28 183 14 186 9 C181 24 174 39 172 46 C177 37 186 31 192 33 C196 35 192 43 199 44 C206 45 216 39 227 33" />
+        </g>
+        <path class="vl-tech-credit-sig__swash" d="M26 55 C84 49 162 48 232 54" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- ===== A vitrine: abre por cima do filme ===== -->
+  <div class="vitrine" id="vitrine" role="dialog" aria-modal="true" aria-labelledby="vitrine-titulo" hidden>
+    <div class="vitrine__fundo" data-fecha-vitrine></div>
+    <div class="vitrine__painel">
+      <button class="vitrine__fechar" type="button" aria-label="Fechar a loja" data-fecha-vitrine>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <header class="vitrine__topo">
+        <p class="mono"><span class="ponto"></span>Loja Vó Chica</p>
+        <h2 class="frase" id="vitrine-titulo">Do cacau à <em>caixa de presente</em>.</h2>
+        <p class="apoio">Uma seleção da loja. O cardápio completo, com cestas e a linha de Natal, está no delivery.</p>
+      </header>
+      <ul class="vitrine__trilho">
+        <li class="produto">
+          <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
+            <img src="/img/produtos/lingua-de-gato.webp" width="800" height="800" alt="Caixa de língua de gato de chocolate ao leite" loading="lazy" />
+            <span class="produto__linha"><span class="produto__nome">Língua de gato</span><span class="produto__preco">R$ 42,00</span></span>
+            <span class="produto__meta mono">Caixa · chocolate ao leite</span>
+            <span class="produto__texto">A clássica, fininha, em caixa para presente.</span>
+            <span class="produto__comprar">Comprar</span>
+          </a>
+        </li>
+        <li class="produto">
+          <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
+            <img src="/img/produtos/bombons.webp" width="800" height="800" alt="Caixa com dezesseis bombons alto relevo" loading="lazy" />
+            <span class="produto__linha"><span class="produto__nome">Bombons alto relevo</span><span class="produto__preco">R$ 45,00</span></span>
+            <span class="produto__meta mono">Caixa · 16 unidades</span>
+            <span class="produto__texto">Ao leite, com crocante, amendoim e flocos.</span>
+            <span class="produto__comprar">Comprar</span>
+          </a>
+        </li>
+        <li class="produto">
+          <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
+            <img src="/img/produtos/coracao.webp" width="800" height="800" alt="Caixa coração com quinze bombons trufados" loading="lazy" />
+            <span class="produto__linha"><span class="produto__nome">Coração trufado</span><span class="produto__preco">R$ 42,00</span></span>
+            <span class="produto__meta mono">Caixa · 15 unidades</span>
+            <span class="produto__texto">Chocolate ao leite trufado com ganache ao leite.</span>
+            <span class="produto__comprar">Comprar</span>
+          </a>
+        </li>
+        <li class="produto">
+          <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
+            <img src="/img/produtos/chocotone.webp" width="800" height="800" alt="Chocotone de pistache" loading="lazy" />
+            <span class="produto__linha"><span class="produto__nome">Chocotone pistache</span><span class="produto__preco">R$ 114,90</span></span>
+            <span class="produto__meta mono">Natal · 720 g</span>
+            <span class="produto__texto">Massa fofinha com gotas de chocolate e creme de pistache.</span>
+            <span class="produto__comprar">Comprar</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="veu-corte" aria-hidden="true"></div>
+  <div class="barra" aria-hidden="true"><div class="barra__fio"></div></div>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

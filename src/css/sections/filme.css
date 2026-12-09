@@ -1,0 +1,398 @@
+/* O filme: uma tela presa (sticky) enquanto a trilha passa; cada frase mora no vazio do quadro. */
+.filme {
+  position: relative;
+  /* o JS ajusta a altura exata; isto é só para não pular antes dele */
+  height: calc(16 * 100lvh);
+}
+
+.filme__tela {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+  z-index: var(--z-filme);
+  background: var(--cor-fundo);
+  contain: layout paint;
+}
+
+.filme__poster,
+.filme__poster img,
+.filme__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.filme__poster img {
+  object-fit: cover;
+}
+.filme__canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.filme.is-pronto .filme__canvas {
+  opacity: 1;
+}
+
+/* véus lisos que escurecem o topo ou o pé durante a cena que precisa deles */
+.filme__veu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-suave);
+  transform: translateZ(0);
+}
+.filme__veu--topo {
+  top: 0;
+  height: 62%;
+  background: linear-gradient(to bottom, rgb(13 8 6 / 0.78), rgb(13 8 6 / 0.4) 45%, rgb(13 8 6 / 0));
+}
+.filme__veu--pe {
+  bottom: 0;
+  height: 58%;
+  background: linear-gradient(to top, rgb(13 8 6 / 0.86), rgb(13 8 6 / 0.5) 40%, rgb(13 8 6 / 0));
+}
+.filme__veu--esquerda,
+.filme__veu--direita {
+  top: 0;
+  bottom: 0;
+  width: 62%;
+}
+.filme__veu--esquerda {
+  left: 0;
+  right: auto;
+  background: linear-gradient(to right, rgb(13 8 6 / 0.82), rgb(13 8 6 / 0.5) 45%, rgb(13 8 6 / 0));
+}
+.filme__veu--direita {
+  left: auto;
+  right: 0;
+  background: linear-gradient(to left, rgb(13 8 6 / 0.82), rgb(13 8 6 / 0.5) 45%, rgb(13 8 6 / 0));
+}
+/* um véu leve e fixo atrás da nav: ela lê sobre qualquer quadro */
+.filme__tela::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 11rem;
+  background: linear-gradient(to bottom, rgb(13 8 6 / 0.66), rgb(13 8 6 / 0.25) 55%, rgb(13 8 6 / 0));
+  pointer-events: none;
+}
+.filme__veu.is-on {
+  opacity: 1;
+}
+
+.filme__textos {
+  transition: opacity 0.4s ease;
+}
+.menu-aberto .filme__textos {
+  opacity: 0;
+}
+
+/* camada dos textos: a altura pequena do celular, para a barra do Safari nunca cobrir o pé */
+.filme__textos {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100svh;
+  z-index: var(--z-textos);
+  pointer-events: none;
+}
+
+.cena {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--nav-altura) + 2rem) var(--margem) calc(2.2rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  transition: visibility 0s linear 0.6s;
+}
+.cena.is-on {
+  visibility: visible;
+  transition: visibility 0s;
+}
+.cena.is-on .pilula,
+.cena.is-on a,
+.cena.is-on button {
+  pointer-events: auto;
+}
+
+/* entrada: sobe e acende; saída: some antes da emenda */
+.cena > *,
+.cena__lado > * {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-saida);
+}
+.cena.is-on > *,
+.cena.is-on .cena__lado > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-texto) ease, transform 1.1s var(--ease-saida);
+}
+.cena.is-on > :nth-child(2),
+.cena.is-on .cena__lado > :nth-child(2) {
+  transition-delay: 0.12s;
+}
+.cena.is-on > :nth-child(3) {
+  transition-delay: 0.24s;
+}
+.cena__lado {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.frase {
+  font-family: var(--fonte-serifa);
+  font-weight: 400;
+  font-size: var(--t-frase);
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  color: var(--cor-creme);
+  text-wrap: balance;
+}
+.frase em,
+.titulo-gigante em,
+.cena__lado em {
+  color: var(--cor-acento);
+}
+.frase--grande {
+  font-size: var(--t-frase-grande);
+}
+.apoio {
+  max-width: 27rem;
+  font-size: var(--t-apoio);
+  line-height: 1.5;
+  color: var(--cor-texto);
+  text-wrap: pretty;
+}
+.cena .pilula {
+  align-self: flex-start;
+}
+
+/* ---------- hero e fecho: a galeria ---------- */
+.cena--hero {
+  padding: 0;
+}
+.legenda {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--cor-creme);
+  white-space: nowrap;
+  will-change: transform;
+}
+.cena--hero .legenda {
+  transform: translate3d(var(--lx, 30vw), var(--ly, 20vh), 0) translate(0, -100%);
+}
+.cena--hero.is-on .legenda {
+  transform: translate3d(var(--lx, 30vw), var(--ly, 20vh), 0) translate(0, calc(-100% - 0.75rem));
+}
+.cena__lado {
+  position: absolute;
+  left: var(--margem);
+  top: 40%;
+  max-width: min(21rem, 26vw);
+  font-family: var(--fonte-serifa);
+  font-size: clamp(1.4rem, 1.9vw, 1.9rem);
+  line-height: 1.16;
+  color: var(--cor-creme);
+}
+.cena--fecho .cena__lado {
+  display: grid;
+  gap: 1.4rem;
+}
+.cena--fecho .cena__lado .pilula {
+  justify-self: start;
+  font-family: var(--fonte-texto);
+}
+
+.titulo-gigante {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(0.02em + env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 0 var(--margem);
+  font-family: var(--fonte-serifa);
+  font-weight: 400;
+  font-size: var(--t-gigante, 10.6vw);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: var(--cor-creme);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0.04em 0.3em rgb(0 0 0 / 0.35);
+}
+.titulo-gigante > span {
+  display: inline-block;
+}
+.titulo-gigante .linha {
+  display: inline;
+}
+
+/* ---------- vinhedo → o cacaueiro: no céu, centrada em cima ---------- */
+.cena--ceu {
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding-top: calc(var(--nav-altura) + 5.5rem);
+}
+.cena--ceu .apoio {
+  max-width: 30rem;
+}
+
+/* ---------- no pé ---------- */
+.cena--pe,
+.cena--legenda,
+.cena--dividida {
+  justify-content: flex-end;
+  gap: 1rem;
+}
+.cena--pe .frase {
+  max-width: 14ch;
+}
+.cena--dividida {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+}
+.cena--dividida .apoio {
+  max-width: 24rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- à direita, no escuro ---------- */
+.cena--direita {
+  justify-content: center;
+  align-items: flex-end;
+  text-align: left;
+  gap: 1.1rem;
+}
+.cena--direita > * {
+  width: min(24rem, 30vw);
+}
+
+/* ---------- à esquerda, grande ---------- */
+.cena--esquerda {
+  justify-content: center;
+  gap: 1.3rem;
+}
+.cena--esquerda .frase {
+  max-width: 8ch;
+}
+.cena--esquerda .apoio {
+  max-width: 22rem;
+}
+
+/* ---------- legenda centrada embaixo da natureza-morta ---------- */
+.cena--legenda {
+  align-items: center;
+  text-align: center;
+}
+.cena--legenda .apoio {
+  max-width: 32rem;
+}
+.cena--legenda .pilula {
+  align-self: center;
+  margin-top: 0.4rem;
+}
+
+/* ---------- âncoras ---------- */
+.ancora {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* ---------- celular em pé ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .cena {
+    padding-bottom: calc(1.6rem + env(safe-area-inset-bottom));
+  }
+  .cena__lado {
+    top: calc(var(--nav-altura) + 1.6rem);
+    max-width: 19rem;
+    font-size: clamp(1.35rem, 6vw, 1.7rem);
+  }
+  .cena--fecho .cena__lado {
+    gap: 0.8rem;
+    font-size: clamp(1.2rem, 5.2vw, 1.45rem);
+  }
+  .titulo-gigante .linha {
+    display: block;
+  }
+  .titulo-gigante {
+    line-height: 0.88;
+  }
+  .cena--ceu {
+    padding-top: calc(var(--nav-altura) + 2.2rem);
+  }
+  .cena--direita,
+  .cena--esquerda,
+  .cena--dividida {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1rem;
+  }
+  .cena--direita > * {
+    width: auto;
+  }
+  .cena--dividida .apoio {
+    margin: 0;
+  }
+  .cena--esquerda .frase,
+  .cena--pe .frase {
+    max-width: 12ch;
+  }
+}
+
+/* ---------- celular deitado: os textos voltam para a coluna escura da esquerda ---------- */
+@media (orientation: landscape) and (max-height: 520px) {
+  .cena {
+    padding-top: calc(var(--nav-altura) + 0.75rem);
+    padding-bottom: 1rem;
+  }
+  .cena--pe,
+  .cena--dividida,
+  .cena--direita,
+  .cena--esquerda {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .cena--direita > * {
+    width: auto;
+  }
+  .frase,
+  .frase--grande {
+    font-size: clamp(1.9rem, 6vh + 1rem, 2.8rem);
+    max-width: 13ch;
+  }
+  .apoio {
+    max-width: 18rem;
+    font-size: 0.88rem;
+  }
+  .cena--ceu {
+    padding-top: calc(var(--nav-altura) + 0.5rem);
+  }
+  .cena__lado {
+    top: calc(var(--nav-altura) + 0.5rem);
+    font-size: 1.15rem;
+  }
+}
+
+/* ---------- movimento reduzido: os textos aparecem sem deslocamento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cena > *,
+  .cena__lado > * {
+    transform: none !important;
+  }
+}

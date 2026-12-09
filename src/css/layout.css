@@ -1,0 +1,209 @@
+/* Base global, pílulas, véu de corte e barra de rolagem própria */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+em {
+  font-style: italic;
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-apoio);
+}
+
+.ponto {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 0.7em;
+  vertical-align: 0.05em;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--cor-acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.pular {
+  position: fixed;
+  left: var(--margem);
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.7rem 1.1rem;
+  background: var(--cor-acento);
+  color: var(--cor-tinta);
+  border-radius: 999px;
+  transform: translateY(-160%);
+  transition: transform 0.3s var(--ease-saida);
+}
+.pular:focus-visible {
+  transform: none;
+}
+
+/* ---------- pílulas ---------- */
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.6rem;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.18s ease;
+}
+.pilula:active {
+  transform: scale(0.97);
+}
+.pilula--contorno {
+  border: 1px solid rgb(243 235 226 / 0.42);
+  color: var(--cor-creme);
+}
+.pilula--cheia {
+  background: var(--cor-acento);
+  color: var(--cor-tinta);
+}
+
+@media (hover: hover) {
+  html:not(.is-scrolling) .pilula--contorno:hover {
+    background: rgb(243 235 226 / 0.12);
+    border-color: rgb(243 235 226 / 0.7);
+  }
+  html:not(.is-scrolling) .pilula--cheia:hover {
+    background: var(--cor-acento-claro);
+  }
+}
+
+/* ---------- véu do corte (link para longe) ---------- */
+.veu-corte {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-veu);
+  background: var(--cor-fundo);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- barra de rolagem própria ---------- */
+.barra {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: var(--z-barra);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.barra.is-visivel,
+.barra:hover,
+.barra.is-arrastando {
+  opacity: 1;
+}
+.barra__fio {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(243 235 226 / 0.45);
+  transition: width 0.25s ease, background-color 0.25s ease;
+  will-change: transform;
+  cursor: grab;
+}
+.barra:hover .barra__fio,
+.barra.is-arrastando .barra__fio {
+  width: 6px;
+  background: rgb(243 235 226 / 0.7);
+}
+.barra.is-arrastando .barra__fio {
+  cursor: grabbing;
+}
+@media (hover: none), (pointer: coarse) {
+  .barra {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
