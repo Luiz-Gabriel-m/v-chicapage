@@ -4,7 +4,7 @@
   position: fixed;
   right: var(--margem);
   bottom: calc(1.2rem + env(safe-area-inset-bottom));
-  z-index: 45;
+  z-index: 30;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -40,9 +40,11 @@
     transform: scale(1.08);
   }
 }
-/* some no pré-carregamento, com o menu do celular aberto e com a própria sacola aberta */
+/* só aparece sobre o cardápio/rodapé (nunca por cima do filme/títulos gigantes) e some com menu/diálogos */
+html:not(.sobre-cardapio) .sacola-flutua,
 html.is-carregando .sacola-flutua,
 html.menu-aberto .sacola-flutua,
+html.dialogo-aberto .sacola-flutua,
 html:has(.sacola:not([hidden])) .sacola-flutua {
   opacity: 0;
   pointer-events: none;
@@ -385,13 +387,9 @@ html:has(.sacola:not([hidden])) .sacola-flutua {
     padding-bottom: calc(2rem + env(safe-area-inset-bottom));
   }
   .sacola-flutua {
-    left: var(--margem);
-    justify-content: center;
-  }
-  /* no celular a ficha é uma folha com os botões no pé: o flutuante sai da frente */
-  html.dialogo-aberto .sacola-flutua {
-    opacity: 0;
-    pointer-events: none;
+    left: auto;
+    right: var(--margem);
+    bottom: calc(0.9rem + env(safe-area-inset-bottom));
   }
   .ficha__poe {
     min-width: 0;

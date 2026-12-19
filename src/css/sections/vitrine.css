@@ -112,10 +112,13 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  object-fit: contain;
-  margin-bottom: 0.4rem;
-  filter: brightness(0.9);
-  transition: transform 0.7s var(--ease-saida), filter 0.5s ease;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgb(232 195 154 / 0.18);
+  box-shadow: 0 22px 48px rgb(0 0 0 / 0.55);
+  margin-bottom: 0.65rem;
+  filter: brightness(0.94);
+  transition: transform 0.7s var(--ease-saida), filter 0.5s ease, border-color 0.5s ease, box-shadow 0.6s var(--ease-saida);
 }
 .produto__linha {
   display: flex;
@@ -154,12 +157,16 @@
 @media (hover: hover) {
   .produto__link:hover img {
     transform: translate3d(0, -10px, 0) scale(1.02);
-    filter: brightness(1.06);
+    filter: brightness(1.05);
+    border-color: rgb(232 195 154 / 0.42);
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.7);
   }
 }
 .produto__link:focus-visible img {
   transform: translate3d(0, -10px, 0) scale(1.02);
-  filter: brightness(1.06);
+  filter: brightness(1.05);
+  border-color: rgb(232 195 154 / 0.42);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.7);
 }
 
 /* celular: trilho lateral, um por vez, com a ponta do seguinte na borda */

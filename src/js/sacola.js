@@ -85,6 +85,7 @@ export function criaSacola({ para, segue, antesDeAbrir }) {
     vazia.hidden = n > 0;
     cheia.hidden = n === 0;
     total.textContent = `${temAPartir() ? 'a partir de ' : ''}${real(soma())}`;
+    document.documentElement.classList.toggle('tem-sacola', n > 0);
     if (flutua) {
       flutua.hidden = n === 0;
       contaFlutua.textContent = n === 1 ? '1 item' : `${n} itens`;

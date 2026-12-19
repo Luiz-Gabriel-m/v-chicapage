@@ -358,9 +358,11 @@ export function criaFilme({ secao, reduzido }) {
       a.style.top = `${Math.round(inicioCap[cap] + u * (inicioCap[cap + 1] - inicioCap[cap]))}px`;
     }
 
-    // legendas em cima da moldura (medida do logo só aqui, no resize)
+    // legendas em cima da moldura (medida do logo e do índice só aqui, no resize)
     const marcaEl = document.querySelector('.nav__marca');
+    const indiceOl = document.querySelector('.nav__indice ol');
     const marca = marcaEl && !pe ? marcaEl.getBoundingClientRect() : null;
+    const indice = indiceOl && !pe && indiceOl.offsetWidth > 0 ? indiceOl.getBoundingClientRect() : null;
     for (const l of legendas) {
       const cap = Number(l.dataset.legenda);
       const q = QUADROS[cap === 0 ? 'galeria' : 'fecho'][emPe ? 'empe' : 'deitada'];
@@ -369,22 +371,24 @@ export function criaFilme({ secao, reduzido }) {
       const margem = Math.min(24, cssW * 0.04);
       const x = clamp(((q[0] - borda * 0.3 - e.sx) / e.vw) * cssW, margem, cssW - margem - 200);
       const y = ((q[1] - borda - e.sy) / e.vh) * cssH;
-      // se a legenda em cima da moldura bater no logo da nav, vai para baixo da moldura
-      const lw = l.offsetWidth, lh = l.offsetHeight + 12;
-      const bate = marca && y - lh < marca.bottom + 10 && x < marca.right + 10 && x + lw > marca.left - 10;
+      // se a legenda em cima da moldura bater no logo ou no índice da nav, vai para baixo da moldura
+      const lw = l.offsetWidth, lh = l.offsetHeight + 14;
+      const bateMarca = marca && y - lh < marca.bottom + 18 && x < marca.right + 20 && x + lw > marca.left - 20;
+      const bateIndice = indice && y - lh < indice.bottom + 12 && x < indice.right + 16 && x + lw > indice.left - 8;
+      const bate = bateMarca || bateIndice;
       const yBaixo = ((q[1] + q[3] + borda - e.sy) / e.vh) * cssH + lh;
       l.style.setProperty('--lx', `${x.toFixed(1)}px`);
       l.style.setProperty('--ly', `${(bate ? yBaixo : y).toFixed(1)}px`);
     }
 
-    // título gigante: de borda a borda
+    // título gigante: de borda a borda, com respiro para itálico e descendentes
     for (const t of titulos) {
       const span = t.firstElementChild;
       t.style.setProperty('--t-gigante', '100px');
       const largura = span.offsetWidth;
       const margem = parseFloat(getComputedStyle(t).paddingLeft) * 2;
-      let tam = (100 * (w - margem)) / Math.max(1, largura);
-      tam = Math.min(tam, h * (pe ? 0.15 : 0.24));
+      let tam = (100 * (w - margem) * 0.985) / Math.max(1, largura);
+      tam = Math.min(tam, h * (pe ? 0.135 : 0.21));
       t.style.setProperty('--t-gigante', `${tam.toFixed(2)}px`);
     }
 

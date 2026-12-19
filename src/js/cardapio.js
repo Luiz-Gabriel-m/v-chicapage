@@ -41,22 +41,30 @@ export function criaCardapio({ reduzido, aoMudarAltura = () => {} }) {
   const listas = sec.querySelector('.cardapio__listas');
   const resumo = sec.querySelector('.cardapio__abre');
   const botaoAbre = sec.querySelector('[data-abre-cardapio]');
+  const pe = sec.querySelector('.cardapio__pe');
   let visiveis = []; // só os itens das categorias abertas têm posição
 
-  let topo = 0, altura = 0, vh = 1, largo = true, navH = 60;
+  let topo = 0, altura = 0, topoPe = 0, vh = 1, largo = true, navH = 60, indiceH = 210;
   let topoGrupos = [], topoItens = [], chipX = [];
-  let raioAntes = -1, tintaAntes = null, grupoAtual = -1, itemAtual = -1;
+  let raioAntes = -1, tintaAntes = null, sobreAntes = null, indiceOcultoAntes = null, grupoAtual = -1, itemAtual = -1;
 
   function mede() {
     vh = window.innerHeight;
     largo = window.matchMedia('(min-width: 1081px)').matches;
-    navH = document.getElementById('nav')?.offsetHeight || 60;
+    const navEl = document.getElementById('nav');
+    const marcaEl = navEl?.querySelector('.nav__marca');
+    const acoesEl = navEl?.querySelector('.nav__acoes');
+    const indiceOl = navEl?.querySelector('.nav__indice ol');
+    // altura real da faixa superior (logo/botões), sem contar a lista vertical à esquerda
+    navH = Math.max(marcaEl?.offsetHeight || 0, acoesEl?.offsetHeight || 0, 56) + 20;
+    indiceH = indiceOl ? indiceOl.offsetHeight + 36 : 0;
     topo = topoAbsoluto(sec);
     altura = sec.offsetHeight;
+    topoPe = pe ? topoAbsoluto(pe) : topo + altura;
     topoGrupos = grupos.map(topoAbsoluto);
+    visiveis[itemAtual]?.classList.remove('is-foco');
     visiveis = listas.hidden ? [] : itens.filter((el) => el.closest('details')?.open);
     topoItens = visiveis.map(topoAbsoluto);
-    itens[itemAtual]?.classList.remove('is-foco');
     itemAtual = -1;
     chipX = chips ? [...chips.children].map((c) => c.offsetLeft - 16) : [];
     raioAntes = -1;
@@ -122,19 +130,36 @@ export function criaCardapio({ reduzido, aoMudarAltura = () => {} }) {
       raioAntes = raio;
       sec.style.clipPath = raio <= 0 ? 'none' : `inset(0 round 50% 50% 0 0 / ${raio}vh ${raio}vh 0 0)`;
     }
-    // a nav fica em tinta enquanto está sobre o papel
-    const tinta = y + navH * 0.6 >= topo && y + navH * 0.6 < topo + altura;
+    // a nav fica em tinta enquanto a faixa superior dela está sobre o papel
+    const linhaNav = y + navH * 0.55;
+    const tinta = linhaNav >= topo && linhaNav < topo + altura;
     if (tinta !== tintaAntes) {
       tintaAntes = tinta;
       html.classList.toggle('nav-tinta', tinta);
     }
+    // do cardápio até o fim da página (rodapé): libera o botão flutuante da sacola fora do filme
+    const sobre = y + vh * 0.45 >= topo;
+    if (sobre !== sobreAntes) {
+      sobreAntes = sobre;
+      html.classList.toggle('sobre-cardapio', sobre);
+    }
+    // no pé do cardápio (Adicionais/Endereço) e no rodapé, recolhe o índice lateral para não cruzar textos
+    const ocultaIndice = largo && indiceH > 0 && y + indiceH + 24 >= topoPe;
+    if (ocultaIndice !== indiceOcultoAntes) {
+      indiceOcultoAntes = ocultaIndice;
+      html.classList.toggle('nav-indice-oculto', ocultaIndice);
+    }
     if (y + vh < topo) return;
-    // categoria da vez: a última cujo topo passou de 40% da tela
-    const linha = y + vh * 0.4;
+    // categoria da vez: só troca entre categorias realmente abertas; tudo fechado fica em "Cardápio" (-1)
+    const linha = y + vh * 0.42;
     let g = -1;
     if (!listas.hidden) {
-      g = 0;
-      for (let k = 0; k < topoGrupos.length; k++) if (topoGrupos[k] <= linha) g = k;
+      const abertos = [];
+      for (let k = 0; k < grupos.length; k++) if (grupos[k].open) abertos.push(k);
+      if (abertos.length) {
+        g = abertos[0];
+        for (const k of abertos) if (topoGrupos[k] <= linha) g = k;
+      }
     }
     marcaGrupo(g);
     // item em foco (computador): o que cruza a metade da tela
@@ -232,7 +257,7 @@ export function criaCardapio({ reduzido, aoMudarAltura = () => {} }) {
       abreLista();
       if (!el.open) el.open = true;
       aoMudarAltura();
-      const folga = largo ? vh * 0.2 : navH + (chips?.offsetHeight || 0) + 12;
+      const folga = largo ? Math.max(120, vh * 0.16) : navH + (chips?.offsetHeight || 0) + 12;
       return Math.max(0, topoAbsoluto(el) - folga);
     },
     get topo() {
