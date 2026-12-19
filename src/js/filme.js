@@ -371,10 +371,11 @@ export function criaFilme({ secao, reduzido }) {
       const margem = Math.min(24, cssW * 0.04);
       const x = clamp(((q[0] - borda * 0.3 - e.sx) / e.vw) * cssW, margem, cssW - margem - 200);
       const y = ((q[1] - borda - e.sy) / e.vh) * cssH;
-      // se a legenda em cima da moldura bater no logo ou no índice da nav, vai para baixo da moldura
-      const lw = l.offsetWidth, lh = l.offsetHeight + 14;
-      const bateMarca = marca && y - lh < marca.bottom + 18 && x < marca.right + 20 && x + lw > marca.left - 20;
-      const bateIndice = indice && y - lh < indice.bottom + 12 && x < indice.right + 16 && x + lw > indice.left - 8;
+      // se a legenda em cima da moldura realmente encostar no logo ou no índice da nav, vai para baixo da moldura
+      const lw = l.offsetWidth, lh = l.offsetHeight + 12;
+      const topoLeg = y - lh;
+      const bateMarca = marca && topoLeg < marca.bottom + 4 && x < marca.right + 8 && x + lw > marca.left - 6;
+      const bateIndice = indice && topoLeg < indice.bottom + 6 && x < indice.right + 8 && x + lw > indice.left - 4;
       const bate = bateMarca || bateIndice;
       const yBaixo = ((q[1] + q[3] + borda - e.sy) / e.vh) * cssH + lh;
       l.style.setProperty('--lx', `${x.toFixed(1)}px`);

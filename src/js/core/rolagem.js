@@ -96,8 +96,8 @@ export function criaRolagem({ reduzido, aoRolar }) {
   }
 
   function salto(y) {
+    window.scrollTo(0, y);
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
-    else window.scrollTo(0, y);
   }
 
   return {

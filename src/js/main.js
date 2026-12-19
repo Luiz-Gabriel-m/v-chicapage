@@ -95,6 +95,7 @@ document.addEventListener('click', (e) => {
   const vai = () => {
     rolagem.irPara(y, { aoCortar: () => filme.salta() });
     try {
+      limpandoHash = false;
       history.replaceState(null, '', `#${id}`);
     } catch {
       /* sem history */
@@ -119,20 +120,41 @@ window.addEventListener('resize', () => {
   }, 120);
 });
 
+// ---- limpa hash antigo quando o usuário rola manualmente (evita F5 voltar pro fim) ----
+let limpandoHash = false;
+function limpaHashAoRolar() {
+  if (!limpandoHash && location.hash) {
+    limpandoHash = true;
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch {
+      /* sem history */
+    }
+  }
+}
+window.addEventListener('wheel', limpaHashAoRolar, { passive: true });
+window.addEventListener('touchmove', limpaHashAoRolar, { passive: true });
+
 async function boot() {
   rolagem.para(); // travada atrás do pré-carregamento
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || id === 'inicio') {
+    window.scrollTo(0, 0);
+    rolagem.salto(0);
+  }
   await filme.inicia();
   cardapio.mede();
   barra.mede();
 
   // abriu por uma âncora: vai direto, sem passar o filme
-  const id = decodeURIComponent(location.hash.slice(1));
   const y = id ? yDaAncora(id) : null;
   if (y != null) {
     rolagem.salto(y);
     filme.salta();
   } else {
+    window.scrollTo(0, 0);
     rolagem.salto(0);
+    filme.salta();
   }
 
   // o título gigante depende da fonte: mede de novo quando ela chega
@@ -154,6 +176,11 @@ async function boot() {
   const noCardapio = y != null && y >= cardapio.topo - filme.telaH;
   await Promise.race([Promise.all([noCardapio ? null : filme.quandoPronto, document.fonts?.ready]), espera(7000)]);
   await loader.fim();
+  if (y == null && window.scrollY !== 0) {
+    window.scrollTo(0, 0);
+    rolagem.salto(0);
+    filme.salta();
+  }
   rolagem.segue();
   filme.acorda();
 }
