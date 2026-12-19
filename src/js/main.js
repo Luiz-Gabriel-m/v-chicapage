@@ -94,11 +94,12 @@ document.addEventListener('click', (e) => {
   menu.fecha();
   const vai = () => {
     rolagem.irPara(y, { aoCortar: () => filme.salta() });
-    try {
-      limpandoHash = false;
-      history.replaceState(null, '', `#${id}`);
-    } catch {
-      /* sem history */
+    if (location.hash) {
+      try {
+        history.replaceState(null, '', location.pathname + location.search);
+      } catch {
+        /* sem history */
+      }
     }
     if (id === 'cacau' && link.classList.contains('pular')) document.getElementById('cacau')?.focus({ preventScroll: true });
   };
@@ -120,11 +121,11 @@ window.addEventListener('resize', () => {
   }, 120);
 });
 
-// ---- limpa hash antigo quando o usuário rola manualmente (evita F5 voltar pro fim) ----
-let limpandoHash = false;
-function limpaHashAoRolar() {
-  if (!limpandoHash && location.hash) {
-    limpandoHash = true;
+// ---- detecta interação de rolagem e limpa hash antigo ----
+let usuarioRolou = false;
+function marcaInteracaoRolagem() {
+  usuarioRolou = true;
+  if (location.hash) {
     try {
       history.replaceState(null, '', location.pathname + location.search);
     } catch {
@@ -132,12 +133,29 @@ function limpaHashAoRolar() {
     }
   }
 }
-window.addEventListener('wheel', limpaHashAoRolar, { passive: true });
-window.addEventListener('touchmove', limpaHashAoRolar, { passive: true });
+window.addEventListener('wheel', marcaInteracaoRolagem, { passive: true });
+window.addEventListener('touchmove', marcaInteracaoRolagem, { passive: true });
+
+function ehRecarregamento() {
+  try {
+    const nav = performance.getEntriesByType?.('navigation')?.[0];
+    return nav?.type === 'reload';
+  } catch {
+    return false;
+  }
+}
 
 async function boot() {
   rolagem.para(); // travada atrás do pré-carregamento
-  const id = decodeURIComponent(location.hash.slice(1));
+  const recarregou = ehRecarregamento();
+  if (recarregou && location.hash) {
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch {
+      /* sem history */
+    }
+  }
+  const id = recarregou ? '' : decodeURIComponent(location.hash.slice(1));
   if (!id || id === 'inicio') {
     window.scrollTo(0, 0);
     rolagem.salto(0);
@@ -146,15 +164,18 @@ async function boot() {
   cardapio.mede();
   barra.mede();
 
-  // abriu por uma âncora: vai direto, sem passar o filme
-  const y = id ? yDaAncora(id) : null;
+  // abriu por uma âncora externa (ex.: link direto /#cardapio): vai direto, sem passar o filme
+  const y = id && id !== 'inicio' ? yDaAncora(id) : null;
+  const vaiParaTopo = () => {
+    window.scrollTo(0, 0);
+    rolagem.salto(0);
+    filme.salta();
+  };
   if (y != null) {
     rolagem.salto(y);
     filme.salta();
   } else {
-    window.scrollTo(0, 0);
-    rolagem.salto(0);
-    filme.salta();
+    vaiParaTopo();
   }
 
   // o título gigante depende da fonte: mede de novo quando ela chega
@@ -168,6 +189,10 @@ async function boot() {
     cardapio.mede();
     barra.mede();
     rolagem.redimensiona();
+    if (y == null && !usuarioRolou && window.scrollY !== 0) vaiParaTopo();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && y == null && !usuarioRolou) vaiParaTopo();
   });
 
   // o pré-carregamento sai quando a primeira pintura está na tela e as fontes chegaram (no máximo 7 s);
@@ -176,11 +201,7 @@ async function boot() {
   const noCardapio = y != null && y >= cardapio.topo - filme.telaH;
   await Promise.race([Promise.all([noCardapio ? null : filme.quandoPronto, document.fonts?.ready]), espera(7000)]);
   await loader.fim();
-  if (y == null && window.scrollY !== 0) {
-    window.scrollTo(0, 0);
-    rolagem.salto(0);
-    filme.salta();
-  }
+  if (y == null && window.scrollY !== 0) vaiParaTopo();
   rolagem.segue();
   filme.acorda();
 }

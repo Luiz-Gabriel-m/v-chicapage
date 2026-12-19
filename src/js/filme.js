@@ -60,9 +60,10 @@ export function criaFilme({ secao, reduzido }) {
   const fila = [];
   let carregando = 0;
 
+  const VERSAO_CENA = '2';
   function urlPintura(cap, pe) {
     const c = CAPITULOS[cap];
-    return `/cenas/${pe && c.retrato ? c.retrato : c.img}.webp`;
+    return `/cenas/${pe && c.retrato ? c.retrato : c.img}.webp?v=${VERSAO_CENA}`;
   }
   function chavePintura(cap, pe) {
     return pe && CAPITULOS[cap].retrato ? 'empe' : 'deitada';

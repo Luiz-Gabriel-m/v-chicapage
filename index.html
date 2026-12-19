@@ -42,8 +42,8 @@
   <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/cenas/00-galeria.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-  <link rel="preload" href="/cenas/00-galeria-retrato.webp" as="image" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+  <link rel="preload" href="/cenas/00-galeria.webp?v=2" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+  <link rel="preload" href="/cenas/00-galeria-retrato.webp?v=2" as="image" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 
   <link rel="stylesheet" href="/src/css/variables.css" />
   <link rel="stylesheet" href="/src/css/layout.css" />
@@ -56,7 +56,7 @@
   <link rel="stylesheet" href="/src/css/sections/loader.css" />
   <link rel="stylesheet" href="/src/css/sections/ficha.css" />
   <link rel="stylesheet" href="/src/css/sections/sacola.css" />
-  <script src="/boot-flag.js"></script>
+  <script src="/boot-flag.js?v=2"></script>
 </head>
 <body>
   <!-- ===== Pré-carregamento: o logo da Vó Chica se enche de baixo para cima ===== -->
@@ -132,8 +132,8 @@
     <section class="filme" id="filme" aria-label="Do cacau à xícara">
       <div class="filme__tela">
         <picture class="filme__poster">
-          <source media="(max-aspect-ratio: 1/1)" srcset="/cenas/00-galeria-retrato.webp" width="1512" height="2688" />
-          <img src="/cenas/00-galeria.webp" alt="" width="2688" height="1512" fetchpriority="high" decoding="async" />
+          <source media="(max-aspect-ratio: 1/1)" srcset="/cenas/00-galeria-retrato.webp?v=2" width="1512" height="2688" />
+          <img src="/cenas/00-galeria.webp?v=2" alt="" width="2688" height="1512" fetchpriority="high" decoding="async" />
         </picture>
         <canvas class="filme__canvas" aria-hidden="true"></canvas>
         <div class="filme__veu filme__veu--topo" aria-hidden="true"></div>
@@ -1712,7 +1712,7 @@
       <ul class="vitrine__trilho">
         <li class="produto">
           <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
-            <img src="/img/produtos/lingua-de-gato.webp" width="800" height="800" alt="Caixa de língua de gato de chocolate ao leite" loading="lazy" />
+            <img src="/img/produtos/lingua-de-gato.webp?v=2" width="800" height="800" alt="Caixa de língua de gato de chocolate ao leite" loading="lazy" />
             <span class="produto__linha"><span class="produto__nome">Língua de gato</span><span class="produto__preco">R$ 42,00</span></span>
             <span class="produto__meta mono">Caixa · chocolate ao leite</span>
             <span class="produto__texto">A clássica, fininha, em caixa para presente.</span>
@@ -1721,7 +1721,7 @@
         </li>
         <li class="produto">
           <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
-            <img src="/img/produtos/bombons.webp" width="800" height="800" alt="Caixa com dezesseis bombons alto relevo" loading="lazy" />
+            <img src="/img/produtos/bombons.webp?v=2" width="800" height="800" alt="Caixa com dezesseis bombons alto relevo" loading="lazy" />
             <span class="produto__linha"><span class="produto__nome">Bombons alto relevo</span><span class="produto__preco">R$ 45,00</span></span>
             <span class="produto__meta mono">Caixa · 16 unidades</span>
             <span class="produto__texto">Ao leite, com crocante, amendoim e flocos.</span>
@@ -1730,7 +1730,7 @@
         </li>
         <li class="produto">
           <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
-            <img src="/img/produtos/coracao.webp" width="800" height="800" alt="Caixa coração com quinze bombons trufados" loading="lazy" />
+            <img src="/img/produtos/coracao.webp?v=2" width="800" height="800" alt="Caixa coração com quinze bombons trufados" loading="lazy" />
             <span class="produto__linha"><span class="produto__nome">Coração trufado</span><span class="produto__preco">R$ 42,00</span></span>
             <span class="produto__meta mono">Caixa · 15 unidades</span>
             <span class="produto__texto">Chocolate ao leite trufado com ganache ao leite.</span>
@@ -1739,7 +1739,7 @@
         </li>
         <li class="produto">
           <a class="produto__link" href="https://v-chica-chocolates.goomer.app/" target="_blank" rel="noopener noreferrer">
-            <img src="/img/produtos/chocotone.webp" width="800" height="800" alt="Chocotone de pistache" loading="lazy" />
+            <img src="/img/produtos/chocotone.webp?v=2" width="800" height="800" alt="Chocotone de pistache" loading="lazy" />
             <span class="produto__linha"><span class="produto__nome">Chocotone pistache</span><span class="produto__preco">R$ 114,90</span></span>
             <span class="produto__meta mono">Natal · 720 g</span>
             <span class="produto__texto">Massa fofinha com gotas de chocolate e creme de pistache.</span>
